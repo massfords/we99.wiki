@@ -96,7 +96,7 @@ For many systems, it's possible to make it to a production 1.0 deployment w/o ev
 # JAX-RS
 Java API for RESTful Services is the standard set of annotations for making Java classes available as REST services. At this point, the services in this spike are little more than wrappers around their storage classes to perform the basic CRUD operations. We'll likely add more capabilities over time like listing calls or more complex business operations like creating a new Plate from a PlateTemplate.
 
-There are a few places where I stray from the standard JAX-RS specification, but for good reason. First, consider the following service interface:
+There is on place where I stray from the standard JAX-RS specification, but for good reason. First, consider the following service interface:
 
     @Path("/plateTemplate")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -157,5 +157,29 @@ The service container for all of our REST services is configured to automaticall
 
 Thus, the methods above in the interface all accept simple Java POJO's and respond similarly with a POJO. If a service call only needs to return a status code, then it can return the Response object with the appropriate HTTP status code.
 
+## Java Interfaces and Apache CXF
+The main deviation from the JAX-RS specification is using Apache CXF's Client Proxy. As you may recall, JAX-WS (for WSDL based Web Services) has a nice feature where the interface that provides the stub for your remote Web Service can be instantiated locally as a `java.lang.reflect.Proxy`. This allows you to make calls to the remote service as if it were local, the the Proxy would handle all of the marshalling/unmarshalling to XML, including propagating wsdl:Fault responses to Exceptions. This allowed developers to work in a single language (Java) and not have to be split between the worlds of Java and XML.
+
+Sadly, JAX-RS doesn't have anything similar in its specification. This is likely owing to the fragmentation of REST. There is no single artifact to define what a REST service is. I have found it very helpful to try to bring back the concept of a single artifact to describe the interface and thus use Java interfaces to model these REST services.
+
+Apache CXF makes this easier as they provide the type of lightweight client proxy that JAX-WS did. Consider the following snippet from the PlateTemplateIT in the we99-web module:
+
+        URL url = new URL("http://localhost:8080/we99/services/rest/");
+        ClientFactory cf = new ClientFactory(url);
+
+        plateTypeService = cf.create(PlateTypeService.class);
+
+        PlateType plateType = plateTypeService.create(new PlateType()
+                .withRows(4).withCols(3)
+                .withManufacturer("Foo Inc."));
+
+The URL above points to the JAX-RS container that has all of the REST services for our application. It DOES NOT point to a specific service. Thus, the URL and ClientFactory could be used to instantiate a proxy for ANY service at that URL. 
+
+Creating a service proxy is as simple as passing the Class for the interface that you want a proxy for. There are about 15 lines of code copied from the Apache CXF website inside of my ClientFactory to make the call simpler, but that's it. The CXF library will instantiate a dynamic proxy that intercepts every method call on that interface and maps it to an HTTP request that gets sent on the wire to the remote service. Similarly, it'll map the response to the return type described on the signature or throw if there was an exception.
+
+The call to create a new PlateType looks just like regular Java and is in fact indistinguishable from a test that might work with a local copy of the service as opposed to a remote copy. The result is a single language in which to test these services that has compile time checking for the arguments and integrates nicely into our IDE's so refactoring of interfaces ripples into test code.
 
 # Jetty
+Jetty is an embeddable web server and servlet container. It's used in this project for integration testing. The maven jetty plugin spins up a copy of our web app prior to running integration tests in we99-web and stops it after the tests are done.
+
+Using a real web server for these tests is a little slower at build time (12 seconds so far for that module) but it adds the additional aspect of transport level testing. By invoking the services over the wire, we're ensuring that we're testing all of the various annotations/configs up and down the request/response channel to ensure that nothing was missed.
