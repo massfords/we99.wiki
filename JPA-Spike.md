@@ -1,6 +1,10 @@
 # Build Framework
 I'm using Maven to build this application. There are multiple modules as outlined below. All of our dependencies should be available from Maven Central. 
 
+Building the system with all tests is done as follows:
+
+   mvn clean install
+
 # Modules
 
 ## we99-test
