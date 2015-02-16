@@ -183,3 +183,7 @@ The call to create a new PlateType looks just like regular Java and is in fact i
 Jetty is an embeddable web server and servlet container. It's used in this project for integration testing. The maven jetty plugin spins up a copy of our web app prior to running integration tests in we99-web and stops it after the tests are done.
 
 Using a real web server for these tests is a little slower at build time (12 seconds so far for that module) but it adds the additional aspect of transport level testing. By invoking the services over the wire, we're ensuring that we're testing all of the various annotations/configs up and down the request/response channel to ensure that nothing was missed.
+
+You can also run a copy of the web app locally as so:
+
+   mvn jetty:run
