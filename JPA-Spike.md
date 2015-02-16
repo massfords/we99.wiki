@@ -40,19 +40,19 @@ For example:
 # JPA
 The domain entities are annotated with the standard JPA annotations. So far I have not needed any Hibernate specific annotations. Consider the Well class below:
 
-## Entity
+## @Entity
 Tags the bean as an entity. By default, there will be a single table named "Well" that contains these entities. JPA favors convention over configuration to a limited extent. In many cases, the default behavior is reasonable, but it usually requires at least some hint to the entity manager about the relationship.
 
-## Id
+## @Id
 Each entity requires a primary key. In this case we're using a Long (as opposed to a long). Also note that there's an additional annotation for indicated that the value is an AUTO-INCREMENT type (or whatever the underlying DB offers). The choice of of a Long instead of a long is in order to have a null in the case of a non-persisted entity. Passing an entity to the EntityManager w/o an id tells it to INSERT it into the db. The entity will then get a value for the id.
 
-## Embedded
+## @Embedded
 Each well has a row and col that make up its coordinate. As expected, these are modeled in a RDBMS as simple columns for a row and column. However, it's nicer to have a cleaner model in Java since those two fields go together and there could be other opportunities for either specifying them together or perhaps using the row and col together as an identifier for the well. Consider that a Plate could only have a single Well with a coordinate of (0,0).
 
-## NotNull
+## @NotNull
 This is a `javax.validation.constraints` annotation. JPA supports the basic validation constraints like NotNull, Min, Max, and Size. These annotations are useful for validating the beans as they enter the system and again when they enter the persistence layer. The underlying JPA provider (Hibernate) will perform the validation either during the INSERT/UPDATE or include an integrity check in the generation of the DDL.
 
-## OneToMany
+## @OneToMany
 Models the relationship between a Well and its Doses. A well can have multiple Doses in it. It is a one:many relationship. These annotations also support cascading operations such that inserting a Well can also automatically cascade and insert a Dose. Similarly, removing a Well from the system should also automatically remove all of its referenced Doses. Finally, the orphan removal attribute on this annotation ensures that a Well that is updated and no longer points to a previously inserted Dose, then that Dose is removed.
 
     @Entity
@@ -144,16 +144,16 @@ There is on place where I stray from the standard JAX-RS specification, but for 
     }
 
 ## Annotations
-### Path
+### @Path
 The path annotation tells the service container what service method to invoke when it receives an HTTP request. This routing works in conjunction with the Path annotation on the top level service like the annotation on the interface above as well as specific methods that may ADD to the path as shown in the get and update methods above. Finally, the HTTP verb is also considered when doing the routing. 
 
-### Consumes / Produces
+### @Consumes / @Produces
 For our purposes, we're probably only going to work with JSON so specifying the default types of data we'll consume and produce at the top of the interface is sufficient. This can be overridden at the method level. The Content-Type of the request message is also included in the routing so it's important for REST clients to include this header. Also, it's possible to support multiple response types. For example, we could support XML and JSON at the same time simply through an additional MediaType annotation for either Consumes, Produces or both. The format selected by the container for the response will be determined by the caller's HTTP Accepts header.
 
-### PUT, GET, POST, DELETE
+### @PUT, @GET, @POST, @DELETE
 These are the HTTP verbs that describe the type of request that the service will respond to. In rare cases, some web servers don't allow the DELETE verb so you may need to fall back and do DELETE's via a POST. 
 
-### PathParam (and QueryParam, not shown)
+### @PathParam (and @QueryParam, not shown)
 The PathParam annotation maps a portion of the path to a param on the method call. Thus sending a GET to /plateTemplate/1234 will return the PlateTemplate with the id 1234. The same concept applies to QueryParams except that they do not need to be mentioned in the Path ahead of time.
 
 ## Response Readers / Writers
