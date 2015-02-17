@@ -15,3 +15,6 @@ Assuming that we have some type of relational database, we should hook into the 
 Provide a layer for the user to configure a mapping of data into the system and possibly out of it. The basic interchange format could be a CSV for plates/wells/doses and we could offer a simple declarative script that could be configured to support multiple formats. We could have the same mechanism in place for importing the results of experiments as well. 
 
 There are a number of decent CSV libraries that offer declarative mapping between CSV and DB/Java Beans. BeanIO is one such framework. There are also some pretty basic approaches we could deploy here.
+
+# Four Eyes Protocol
+Changes to experiment results or perhaps the plate configuration before an experiment should require a second person to review or approve the change. This would assume that we have an authentication model in place so we know which users own an Experiment and thus which users would be eligible to approve the change.
