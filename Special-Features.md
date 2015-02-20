@@ -11,10 +11,8 @@ We could track whenever a Plate / Well / Dose / Experiment changes. This would a
 
 Assuming that we have some type of relational database, we should hook into the changes at the transaction level so the audit trail is captured in the same atomic operation as the data is changed. Note: there's a good library from Hibernate for this called Envers. 
 
-# Data Interchange Format
-Provide a layer for the user to configure a mapping of data into the system and possibly out of it. The basic interchange format could be a CSV for plates/wells/doses and we could offer a simple declarative script that could be configured to support multiple formats. We could have the same mechanism in place for importing the results of experiments as well. 
-
-There are a number of decent CSV libraries that offer declarative mapping between CSV and DB/Java Beans. BeanIO is one such framework. There are also some pretty basic approaches we could deploy here.
+# Plate Sharing
+In some cases a plate may need to be shared across multiple Experiments. This may be a cost or resource issue. In order to support this, we need to associate wells to an experiment and not assume that a plate belongs to a single Experiment.
 
 # Four Eyes Protocol
 Changes to experiment results or perhaps the plate configuration before an experiment should require a second person to review or approve the change. This would assume that we have an authentication model in place so we know which users own an Experiment and thus which users would be eligible to approve the change.
