@@ -16,13 +16,4 @@ A Plate Editor is a graphical tool used by scientists to edit the configuration 
 
 # Experiment Results
 
-The experimental results potions needs to support a variety of input formats and meta data associated with analysis of both the plates and the wells. In the most basic case a well is analyzed into a vector -- represented by the data property in the WellResult. However additional data items could be included as results of the analysis. These could take the form of string literal features, or image files. These can be stored in the relevant properties byteData and features. In addition specific values might need to be excluded due to unreliability. This is handled through the excluded boolean flag.
-
-On the plate level additional information should also be stored within the PlateResult object. For example in some cases details about a machine processing the samples could need to be stored. These may include data points like the make and model of the machine doing the processing, or even the specific serial number of the machine doing the processing. Storage of these types of ad-hoc data items is accommodated through the features map of the PlateResult object.
-
-In order to support a variety of machines, and data input formats new PlateResult objects will be created through a concrete implementation of the PlateResultReader interface. The interface takes a byte[] which could be the contents of a file, data from a url, socket level communication, or pretty much anything. From that an implementation must process that stream of data into a results object which it then returns.
-
-Finally the front end will want to generate processed forms of the result data to present to the users of the system. The front end will want a json object that matches the DataSet object in order to render the data for the end user. In order to customize the results according to user requests the front end will pass in a json object matching the ResultFilter object with a description of how it wants the data normalized (if at all). The PlateFacade object will then process the request into the relevant DataSet object.
-
-## UML Diagram
-![Plate Template Diagram](https://github.com/massfords/we99/blob/master/uml/results-uml.png)
+The experimental results potions needs to support a variety of input formats and meta data associated with analysis plates. The InputParser object will return a list of DataResults objects from the string passed into it. The input may contain multiple values for each well, however the InputParser object must consolidate those results into a single number which will be stored in the appropriate well.
