@@ -2,6 +2,10 @@
 Our overall vision is to create a web application that can assist scientists with managing the data associated with their experiments. We have decided to develop our project as a Java web application. A web application will easily allow multiple users to access our program from whatever internet-capable device they have available, such a workstation or a mobile device. Our team has significant experience in the Java development environment, so choosing a Java-based framework was considered the most efficient choice.
 
 # Tech Stack
+### Management/Collaboration
+**GitHub** - Provide source control and project wiki  
+**GatherSpace.com** - Provides online requirement management [Link](https://www.gatherspace.com/cipra2/screen1.jsp)
+**FeatureMap.co** - Used for online management of user stories [Link](https://www.featuremap.co/en)
 
 ### Presentation Layer
 **AngularJS, HTML5, Bootstrap** - For web page display  
@@ -21,9 +25,5 @@ _Other Services:_
 **Web Server** (JBoss or Tomcat or Jetty, ...) - Hosts the web application  
 
 _Other Services:_  
-**Apache Commons Math** - For statistical analysis of results  
-
-### Management/Collaboration
-**GitHub** - Provide source control, project wiki  
-**GatherSpace.com** - Provides requirement management  
+**Apache Commons Math** - For statistical analysis of results    
 
