@@ -5,25 +5,25 @@ Our overall vision is to create a web application that can assist scientists wit
 
 ### Presentation Layer
 **AngularJS, HTML5, Bootstrap** - For web page display  
-**D3 **- Javascript library for dynamic interactions with experiment data  
+**D3** - Javascript library for dynamic interactions with experiment data  
 
 _Other Services:_  
-**Bower **- For front-end dependency control  
-**Grunt **- task automation (minify, etc)  
+**Bower** - For front-end dependency control  
+**Grunt** - task automation (minify, etc)  
 **Yeoman** - generator for common tasks  
 
 ### Backend Layer
 **Java 8 language**  
-**REST service **(JAX-RS) - Provides an interface to the frontend via REST methods  
-**RDBMS **(Postgres or MariaDB or SQLlite) - stores general application information such as plates, users, projects, etc  
-**NoSQL **(MongoDB) - For storing experiment results, statistical anaylsis results, and other specialized tasks  
-**JPA **(For ORM database operations)  
-Web Server (JBoss or Tomcat or Jetty, ...) - Hosts the web application  
+**REST service** (JAX-RS) - Provides an interface to the frontend via REST methods  
+**RDBMS** (Postgres or MariaDB or SQLlite) - stores general application information such as plates, users, projects, etc  
+**NoSQL** (MongoDB) - For storing experiment results, statistical anaylsis results, and other specialized tasks  
+**JPA** (For ORM database operations)  
+**Web Server** (JBoss or Tomcat or Jetty, ...) - Hosts the web application  
 
 _Other Services:_  
 **Apache Commons Math** - For statistical analysis of results  
 
 ### Management/Collaboration
-**GitHub **- Provide source control, project wiki  
-**GatherSpace.com **- Provides requirement management  
+**GitHub** - Provide source control, project wiki  
+**GatherSpace.com** - Provides requirement management  
 
