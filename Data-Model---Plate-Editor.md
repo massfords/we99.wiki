@@ -2,6 +2,7 @@
 
 # DIAGRAM
 ![Plate-Editor UML](http://i.imgur.com/h7SJ7jO.png)
+[Full Size](https://camo.githubusercontent.com/b397e7d51c9edd0fb357fb9d027afc66aa80cc12/687474703a2f2f692e696d6775722e636f6d2f6837534a376a4f2e706e67)
 
 # EMPLOYEE
 EMPLOYEES are assigned to EXPERIMENTS and prepare PLATES.
