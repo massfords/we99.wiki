@@ -1,4 +1,4 @@
-#Brief Description of Data Model for the Plate editor
+#Data Model for the Plate editor
 
 # DIAGRAM
 ![Plate-Editor UML](http://i.imgur.com/h7SJ7jO.png)
