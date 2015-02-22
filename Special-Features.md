@@ -16,3 +16,7 @@ In some cases a plate may need to be shared across multiple Experiments. This ma
 
 # Four Eyes Protocol
 Changes to experiment results or perhaps the plate configuration before an experiment should require a second person to review or approve the change. This would assume that we have an authentication model in place so we know which users own an Experiment and thus which users would be eligible to approve the change.
+
+
+# Flexible Plate Template Editor
+Plate templates can be saved and loaded so that they can be shared. The save file is a clear format (e.g., csv) that could be edited directly with a text editor/excel. Alternatively the webapp interface can have a table that lets you design the plate.
