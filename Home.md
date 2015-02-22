@@ -16,4 +16,4 @@ A Plate Editor is a graphical tool used by scientists to edit the configuration 
 
 # Experiment Results
 
-The experimental results potions needs to support a variety of input formats and meta data associated with analysis plates. The InputParser object will take the results as a string and return a list of DataResults objects from the string passed into it. The input file may contain multiple types of information for each well, however the InputParser object must consolidate those results into a single number which will be stored in the appropriate well.
+The experimental results potions needs to support a variety of input formats and meta data associated with analysis plates. The PlateResultReader object will take the results as a string and return a list of PlateResult's objects from the information passed into it. The input may contain multiple types of information for each well, however the PlateResultReader object must consolidate those results into a single number which will be stored in the appropriate well. Ad-hoc information about the plate may be included in the PlateResults object which will be stored with the plate.
