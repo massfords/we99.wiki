@@ -4,8 +4,8 @@ Our overall vision is to create a web application that can assist scientists wit
 # Tech Stack
 ### Management/Collaboration
 **GitHub** - Provide source control and project wiki  
-**GatherSpace.com** - Provides online requirement management [Link](https://www.gatherspace.com/cipra2/screen1.jsp)  
-**FeatureMap.co** - Used for online management of user stories [Link](https://www.featuremap.co/en)  
+**GatherSpace.com** - Provides online management for requirements [Link](https://www.gatherspace.com/cipra2/screen1.jsp)  
+**FeatureMap.co** - Provides online management of project tasks per week [Link](https://www.featuremap.co/maps/alanorcharton/TestMap)  
 
 ### Presentation Layer
 **AngularJS, HTML5, Bootstrap** - For web page display  
