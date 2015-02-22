@@ -1,7 +1,7 @@
 #Brief Description of Data Model for the Plate editor
 
 # DIAGRAM
-[Plate-Editor UML](http://i.imgur.com/h7SJ7jO.png)
+![Plate-Editor UML](http://i.imgur.com/h7SJ7jO.png)
 
 # EMPLOYEE
 EMPLOYEES are assigned to EXPERIMENTS and prepare PLATES.
