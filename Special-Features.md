@@ -6,6 +6,8 @@ Allow the user to remove plot points from an Experiment's results. They will see
 
 We will track which points were removed and enable users to provide comments as to why they were removed and when.
 
+When removing points, you can offer a preview view. which would generate a new regression on the fly when certain points are selected to be removed. this can either be saved which would create the change and audit trail or the scientist could cancel changes.
+
 # Audit Trail
 We could track whenever a Plate / Well / Dose / Experiment changes. This would allow users to know when something in the system has changed and may be necessary for internal reporting or perhaps regulatory agency requirements. 
 
