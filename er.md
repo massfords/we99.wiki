@@ -2,12 +2,12 @@
 
 ** NAMES ARE FLEXIBLE, (e.g., 'machine' should probably be renamed) **
 
+# DIAGRAM
+![alt tag](http://i.imgur.com/iLvHFqB.jpg)
+
 # EMPLOYEE
 EMPLOYEES are assigned to PROJECTS and prepare PLATES.
 Project createdate was when the project was started.
-
-# DIAGRAM
-![alt tag](http://i.imgur.com/iLvHFqB.jpg)
 
 # PROJECT
 A PROJECT have date from multiple plates and likewise a PLATE can run experiments for multiple PROJECTS (different experiments sharing the same plate but in different wells).
