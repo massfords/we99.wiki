@@ -13,6 +13,7 @@ We could track whenever a Plate / Well / Dose / Experiment changes. This would a
 
 Assuming that we have some type of relational database, we should hook into the changes at the transaction level so the audit trail is captured in the same atomic operation as the data is changed. Note: there's a good library from Hibernate for this called Envers. 
 
+Mockup - ![](https://raw.githubusercontent.com/massfords/we99/master/mockups/specialFeatures/auditLogs.png)
 # Plate Sharing
 In some cases a plate may need to be shared across multiple Experiments. This may be a cost or resource issue. In order to support this, we need to associate wells to an experiment and not assume that a plate belongs to a single Experiment.
 
