@@ -27,3 +27,6 @@ _Mockup_
 
 # Flexible Plate Template Editor
 Plate templates can be saved and loaded so that they can be shared. The save file is a clear format (e.g., csv) that could be edited directly with a text editor/excel. Alternatively the webapp interface can have a table that lets you design the plate.
+
+# Support Machine/Equipment Parsers
+If we are storing data regarding the equipment used for an experiment we could possibly have the ability to customize output file formats for the type of equipment. This could also apply to parsing the results files from different machine types.
