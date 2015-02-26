@@ -7,7 +7,7 @@ A low maintenance web based Biochemical plate and assay management system with s
 ## What problem(s) are you solving?
 Outstanding dose response and single-point system with additional features to examine the edge effects for dose response plates
 
-## where will it run?
+## Where will it run?
 Web Based - in the cloud
 
 ##Plate Editor
