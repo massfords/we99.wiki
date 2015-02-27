@@ -166,3 +166,5 @@ Using a real web server for these tests is a little slower at build time (12 sec
 You can also run a copy of the web app locally as so:
 
    mvn jetty:run
+
+TS: If you encounter an error, you made need to follow the instructions in this [link](http://stackoverflow.com/questions/27737918/no-plugin-found-for-prefix-jetty-in-the-current-project) to setup the jetty plugin.
