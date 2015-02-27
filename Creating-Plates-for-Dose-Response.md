@@ -1,5 +1,5 @@
 # Process To Create Dose Response Plates
-Here are the two ways to create dose response plates:
+Here are the two possible ways to create dose response plates:
 
 ## Method 1 - Multiple Plates different doses of compound
 
