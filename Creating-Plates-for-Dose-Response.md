@@ -9,13 +9,13 @@ You have a cells filled with Compound labels (A1, A2, B1,B2 etc) could also be (
 Say we were measuring over 10 different doses:
 * Merge the plate template with the compound list.
 * First compound on list goes into all the A1 slots, second compound goes into A2 etc.
-* Set the initial does for the compounds.
+* Set the initial dose for the compounds.
 * Clone the "filled" plate 10 times
 * For each plate clone decrease the dose of all compounds by the dilution factor.
-* End up with 10 plates with identical compunds - each plate with a different dose of the compunds.
+* End up with 10 plates with identical compounds - each plate with a different dose of the compounds.
 
 ## Method 2 - Multiple doses per plate
-Again measuring over 10 different doses of each compound.
+Again imaging using 10 different doses of each compound.
 
 Start with the template.
 * Compounds represented with labels.
