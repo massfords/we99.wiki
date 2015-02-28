@@ -14,11 +14,12 @@ Parent module that aggregates all of its children. This is a good place to defin
 Contains some helper classes useful for unit and integration testing. This is mostly either a wrapper around some functionality in Jackson for doing JSON diffs or some simple syntactic sugar helper methods to make it a little less Java code to accomplish something.
 
 ## we99-domain
-Core domain and service classes reside in this module. The domain classes are plain Java with JPA annotations that describe their relationships and how to persist them. The domain classes also have Jackson/JAXB annotations to assist with their marshaling/unmarshaling. 
+Core domain and service interfaces reside in this module. The domain classes are plain Java with JPA annotations that describe their relationships and how to persist them. The domain classes also have Jackson/JAXB annotations to assist with their marshaling/unmarshaling. 
 
-The service classes in this module have interfaces to describe the service plus an implementing class. The reason for the separation is described below. Also note that currently the service interfaces look like the same basic CRUD pattern and as such they could likely be generalized. 
+## we99-domain-impl
+Service implementations and supporting implementation classes live here. 
 
-Each service class also has a corresponding Storage interface. This harkens back to the "DAO" layers of my youth. Again, these classes are largely CRUD operations and as such could all derive from the same base using generics. The primary reason to have this separate from the services is that it ensures that the transactions commit before the service call ends. In other words, the service will know if the TX failed before responding to the client.
+Each service implementation class also has a corresponding Storage interface. This harkens back to the "DAO" layers of my youth. Again, these classes are largely CRUD operations and as such could all derive from the same base using generics. The primary reason to have this separate from the services is that it ensures that the transactions commit before the service call ends. In other words, the service will know if the TX failed before responding to the client.
 
 ## we99-ddl
 Module for the dynamic generation of the DDL file for our H2 database. Also contains an integration test that exercises all of the core JPA CRUD logic. These tests are merely as a sanity check that you got the annotations correct. We'll likely have more interesting behavior related tests for the services.
