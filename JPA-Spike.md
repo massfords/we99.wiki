@@ -164,7 +164,8 @@ Jetty is an embeddable web server and servlet container. It's used in this proje
 Using a real web server for these tests is a little slower at build time (12 seconds so far for that module) but it adds the additional aspect of transport level testing. By invoking the services over the wire, we're ensuring that we're testing all of the various annotations/configs up and down the request/response channel to ensure that nothing was missed.
 
 You can also run a copy of the web app locally as so:
-
+   
+   cd we99-web
    mvn jetty:run
 
 TS: If you encounter an error, you made need to follow the instructions in this [link](http://stackoverflow.com/questions/27737918/no-plugin-found-for-prefix-jetty-in-the-current-project) to setup the jetty plugin.
