@@ -42,7 +42,3 @@ When entered, the user's password is salted with a unique value and passed throu
 Note that the account creation process creates a User entity with a UUID password. This password is stored in plain text in their password field. Consider that in this state, the user will never be able to login via the conventional login page. This is prevented because the regular login captures the user's plain text password as entered in the challenge and then salts and SHA-256 encodes it. As a result, no value entered by the user at login time will ever hash to this temp password in their account. Instead, the user is forced to complete the account creation workflow which involves clicking on the link we sent them. This link includes the plain text UUID value from their password field and their email. These values uniquely identify a user entity in the db and demonstrates to us that they are in control of the email account they provided. During the completion of the account creation process, the user provides us with a real password to hash and store in this field instead of the UUID.
 
 > A more secure model would be to store a salted and hashed value of the UUID instead of the UUID itself. This would guard against an insider threat where someone had access to the db but not the email server to see the link itself. 
-
-# TODO
-- based on some of the mockups, it looks like we'll need Roles too
-- the html for login, create account, etc need some styling and in some cases need a complete overhaul
