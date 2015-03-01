@@ -10,15 +10,15 @@
 Dose Response Plates
 
 ###Results
-1. QC Plate results
+QC Plate results
 1. Heat Maps
 1. z and z'
 1. Control Wells over time
 
 Analysis
-1. Dose Response Curves /IC50’s
-1. Curve fitting
-1. Curve UI
+* Dose Response Curves /IC50’s
+* Curve fitting
+* Curve UI
 
 
 ## High Level Design - 6/12mins
