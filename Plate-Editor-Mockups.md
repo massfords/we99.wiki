@@ -3,15 +3,15 @@
 *mockups produced in Balsamiq. Files are in the repo in the mockups directory.
 
 ## Login
-![login](https://github.com/massfords/we99/blob/master/mockups/login.png)
+![login](https://github.com/massfords/we99/blob/master/docs/mockups/login.png)
 
-[Full Size](https://github.com/massfords/we99/blob/master/mockups/login.png) - Click 'Raw' Button
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/login.png) - Click 'Raw' Button
 
 ## Experiment Manager
-![Experiment Mgr](https://github.com/massfords/we99/blob/master/mockups/experiment-mgr.png)
-[Full Size](https://github.com/massfords/we99/blob/master/mockups/experiment-mgr.png) - Click 'Raw' Button
+![Experiment Mgr](https://github.com/massfords/we99/blob/master/docs/mockups/experiment-mgr.png)
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/experiment-mgr.png) - Click 'Raw' Button
 
 ## Add Plate Wizard
 
-![Add Plate Wizard](https://github.com/massfords/we99/blob/master/mockups/addPlateWizard.png)
-[Full Size](https://github.com/massfords/we99/blob/master/mockups/addPlateWizard.png) - Click 'Raw' Button
+![Add Plate Wizard](https://github.com/massfords/we99/blob/master/docs/mockups/addPlateWizard.png)
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/addPlateWizard.png) - Click 'Raw' Button
