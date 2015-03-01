@@ -6,8 +6,8 @@
      presentation outline
 
 ## Requirements - What we will be delivering 6/12 mins
-     ###Plate Editor
-     Dose Response Plates
+###Plate Editor
+Dose Response Plates
 
 ###Results
 QC Plate results
