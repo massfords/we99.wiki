@@ -10,4 +10,4 @@ The experimental results potions needs to support a variety of input formats and
 
 ## UML Diagram
 
-![Plate Results Diagram](https://github.com/massfords/we99/blob/master/uml/results-uml.png)
+![Plate Results Diagram](https://github.com/massfords/we99/blob/master/docs/uml/results-uml.png)
