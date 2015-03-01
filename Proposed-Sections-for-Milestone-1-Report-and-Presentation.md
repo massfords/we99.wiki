@@ -11,9 +11,9 @@ Dose Response Plates
 
 ###Results
 QC Plate results
-1. Heat Maps
-1. z and z'
-1. Control Wells over time
+* Heat Maps
+* z and z'
+* Control Wells over time
 
 Analysis
 * Dose Response Curves /IC50’s
