@@ -1,4 +1,4 @@
-## Project Overview - 6mins
+## Project Overview - Owner Alan
      Team Intro
      We99 Project Vision
      Problem being Solved
@@ -6,10 +6,10 @@
      presentation outline
 
 ## Requirements - What we will be delivering 6/12 mins
-###Plate Editor
+###Plate Editor - Owner Alex
 Dose Response Plates
 
-###Results
+###Results - Owner Sean
 QC Plate results
 * Heat Maps
 * z and z'
@@ -21,12 +21,12 @@ Analysis
 * Curve UI
 
 
-## High Level Design - 6/12mins
+## High Level Design - Owner Mark (Backend) Tim (Frontend)
 * Architecture
 * Web Services - Specifications
 * Front End - Visualizations
 
-## Project Planning Goals and Estimates and Risks - 6mins
+## Project Planning Goals and Estimates and Risks - Owner Tim / Alan
 How we are planning to succeed
 * Iterations
 * Main Stories (Epics)
