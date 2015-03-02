@@ -36,6 +36,7 @@ The web app module. There won't be any Java source in this module's main class p
 Maven provides a default layout for the directories in modules. All of the modules in WE99 adhere to this layout and therefore don't require any special configuration. The one exception are for cases where there are generated files from plugins that don't place the files in the expected output directories.
 
 ## Standard JAR Module Layout
+
 Resource | Description
 ---------|------------
 src | parent folder for source code and resources
