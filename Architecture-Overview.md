@@ -24,11 +24,17 @@ The view component of the application is an application based on Angular JS. Thi
 ## Components
 Both the front-end and back-end are design by contract. The REST services provide sufficient annotations and documentations to enable the implementations of a full application. The front-end will extract each of its service calls to a well defined service interface that could be swapped for a different implementation.
 
+## Database Vendor
+The default database vendor is the H2 project. This is a SQL 92 compliant database that has wide support across major libraries like Hibernate and the Java Persistence Architecture. The key thing to consider with a database vendor is whether you're locked into the database vendor through some vendor specific API. Specifically, is there some touch point with the vendor where the host application is interacting with the DB host in an interface that is not part of a standard interface like JDBC or JPA. 
+
+Being vendor agnostic is a key design principle with WE99. We'll avoid any vendor specific queries or other enhancements. No vendor specific SQL, no stored procedures, and no assumptions about the platform executing our queries. This vendor agnostic layer is provided largely for free via the Java Persistence Architecture API. We can encode our DB access into our entities via annotations and an abstract query language that has late binding to a vendor specific query language at running. 
+
+The initial deployment of WE99 is designed to scale vertically as opposed to horizontally. This could change by rethinking the persistence layer to introduce an abstraction layer for JPA. This indirection would make it easier to swap out a traditional RDBMS with a NoSQL approach if needed. While there's still some work to do to support this, it's isolated to the service implementations and not part of the core interface with the presentation layer.
+
 # Tech Stack
 ### Management/Collaboration
 **GitHub** - Provide source control and project wiki  
-**GatherSpace.com** - Provides online management for requirements [Link](https://www.gatherspace.com/cipra2/screen1.jsp)  
-**FeatureMap.co** - Provides online management of project tasks per week [Link](https://www.featuremap.co/maps/alanorcharton/TestMap)  
+**JIRA** - Provides online management for requirements [Link](https://westeast99.atlassian.net/secure/Dashboard.jspa)  
 
 ### Presentation Layer
 **AngularJS, HTML5, Bootstrap** - For web page display  
@@ -42,8 +48,7 @@ _Other Services:_
 ### Backend Layer
 **Java 8 language**  
 **REST service** (JAX-RS) - Provides an interface to the frontend via REST methods  
-**RDBMS** (Postgres or MariaDB or SQLlite) - stores general application information such as plates, users, projects, etc  
-**NoSQL** (MongoDB) - For storing experiment results, statistical anaylsis results, and other specialized tasks  
+**RDBMS** (H2) - stores general application information such as plates, users, projects, etc  
 **JPA** (For ORM database operations)  
 **Web Server** (JBoss or Tomcat or Jetty, ...) - Hosts the web application  
 
