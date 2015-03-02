@@ -39,20 +39,21 @@ Maven provides a default layout for the directories in modules. All of the modul
 
 Resource | Description
 ---------|------------
-src | parent folder for source code and resources
-src/main | source and other files needed by the application at runtime
-src/main/java | root folder for your java source files
-src/main/resources | root folder for any non-source files like config files. This folder is included in your class path and may contain nested folders
-src/test | source and other files needed by the application during its test phase
-src/testjava | root folder for your java source files
-src/test/resources | root folder for any non-source files like config files. This folder is included in your class path during the test phase of the build. Note that resources in this folder are loaded a **ahead** of resources in the main class path.
+`src` | parent folder for source code and resources
+`src/main` | source and other files needed by the application at runtime
+`src/main/java` | root folder for your java source files
+`src/main/resources` | root folder for any non-source files like config files. This folder is included in your class path and may contain nested folders
+`src/test` | source and other files needed by the application during its test phase
+`src/test/java` | root folder for your java source files
+`src/test/resources` | root folder for any non-source files like config files. This folder is included in your class path during the test phase of the build. Note that resources in this folder are loaded a **ahead** of resources in the main class path.
 
 ## Standard WAR Module Layout
 Same as the JAR Layout above except that you typically don't see any source code in `src/main/java`. The reason for this is that while classes placed in this path are available at runtime, they are not easily available to other applications that need to access them. Best practice in Maven is to put your Java source into a JAR module so it's possible to add that JAR to another module as a dependency and reuse the code. WAR's can be added as a dependency as well but that works differently as noted below.
+
 Resource | Description
 ---------|------------
-src/main/resources | Files in here wind up in the WAR's WEB-INF/classes folder. The Servlet Spec mandates that containers load resources from this path ahead of any JAR's in WEB-INF/lib
-src/main/webapp | Becomes the root of the webapp
+`src/main/resources` | Files in here wind up in the WAR's WEB-INF/classes folder. The Servlet Spec mandates that containers load resources from this path ahead of any JAR's in WEB-INF/lib
+`src/main/webapp` | Becomes the root of the webapp
 
 ## WE99 Specific Layout
 For the most part, WE99 follows the Maven Conventions. However, there are a few details worth highlighting to understand how the app comes together during the build. 
@@ -63,8 +64,10 @@ Second, we're using the Jetty in order to provide a local web container that we 
 
 Resource | Description
 ---------|-------------
-target/tmp | tmp directory created by the plugin
-target/tmp/*_war[n] | full contents of the dependent WAR's contribution. 
+`src/test/resources/jetty/jetty-context.xml` | This contains a config to limit the scanning of dependencies at start time in order to have Jetty come up faster. The details are in a JIRA issue that's referenced in the source file
+`src/test/resources/jetty/jetty-env.xml` | Provides a config point for JNDI resources. This is where we configure the database.
+`target/tmp` | tmp directory created by the plugin
+`target/tmp/*_war[n]` | full contents of the dependent WAR's contribution. 
 
 The pattern for dependent WAR tmp directories is based on the dependency's Maven Coordinate + counter. Thus, given a single dependency like so:
 
