@@ -1,6 +1,11 @@
 # Overall Vision
 Our overall vision is to create a web application that can assist scientists with managing the data associated with their experiments. We have decided to develop our project as a Java web application. A web application will easily allow multiple users to access our program from whatever internet-capable device they have available, such a workstation or a mobile device. Our team has significant experience in the Java development environment, so choosing a Java-based framework was considered the most efficient choice.
 
+# Diagram
+![architecture diagram](https://raw.githubusercontent.com/massfords/we99/master/docs/architecture.png)
+
+As a standard web app, we expect to see a Model, View, and Controller. This pattern is represented in the diagram where the model is the database that stores all of the data for the plates and the associated experiments. The controller part is the REST web services that provide all of the operations necessary to create and modify experiment data. Finally, the presentation layer is implemented in a HTML and Javascript and interacts with the controllers though standard AJAX/HTTP calls.
+
 # Tech Stack
 ### Management/Collaboration
 **GitHub** - Provide source control and project wiki  
@@ -26,4 +31,3 @@ _Other Services:_
 
 _Other Services:_  
 **Apache Commons Math** - For statistical analysis of results    
-
