@@ -1,5 +1,6 @@
 # Diagram
 ![domain model](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/classes.png)
+[Full Size](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/classes.png)
 
 # Core Domain Entities
 ## PlateType
