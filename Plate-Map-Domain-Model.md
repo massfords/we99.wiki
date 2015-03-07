@@ -15,6 +15,9 @@ A WellMap is a mapping for a specific Well on a Plate. A PlateMap has zero or mo
 ## Plate
 A Plate is an array of wells across two dimensions. The size and layout of the Plate is determined by its PlateType. The contents of a Plate's wells are determined by pairing a Plate with a PlateMap and Data File that fills in the contents of the Plate's wells. Plates can also have barcodes and are associated with a single Experiment.
 
+## Well
+A Well exists at a single Coordinate on a Plate. The Well can have zero or more Doses in it as specified during the mapping process or afterwards by the user. 
+
 ## Experiment
 An Experiment is a collection of Plates and PlateResults. 
 
