@@ -28,8 +28,16 @@ Upon submission of this form, the user should be directed to the login page (you
 - could be some JPA error updating the user account. This would be a 500.
 - user forgets the password they just typed! Maybe a forgot password feature is needed?
 
+### Account Creation Sequence Diagram
+![Account Creation Sequence Diagram](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/createAccount-sequence.png)
+[Full Size](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/createAccount-sequence.png)
+
 ## Step 3: User logs in
 The user visits the login page and can now log in with their email and password.
+
+### User Login Sequence Diagram
+![User Login Sequence](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/login-sequence.png)
+[Full Size](https://raw.githubusercontent.com/massfords/we99/master/docs/uml/login-sequence.png)
 
 # User Email as Identity
 The user's email must be unique within the system. This in contrast to some systems that provide the user with a "username." We'll assign a unique identifier for use within the internals of the system (primary key, foreign key, etc) but the visible unique identifier is their email. 
