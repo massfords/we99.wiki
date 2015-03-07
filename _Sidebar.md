@@ -6,7 +6,7 @@
 
 ### Architecture
 * [Overview](https://github.com/massfords/we99/wiki/Architecture-Overview)
-* [Domain Model](https://github.com/massfords/we99/wiki/Plate-Editor---Data-Model)
+* [Domain Model](https://github.com/massfords/we99/wiki/Plate-Map-Domain-Model)
 * Results Model
 
 ### Documentation
