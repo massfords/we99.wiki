@@ -24,7 +24,7 @@ Each service implementation class also has a corresponding Storage interface. Th
 ## we99-ddl
 Module for the dynamic generation of the DDL file for our H2 database. Also contains an integration test that exercises all of the core JPA CRUD logic. These tests are merely as a sanity check that you got the annotations correct. We'll likely have more interesting behavior related tests for the services.
 
-## we99-web-ui
+## we99-web-ui (merged into we99-web)
 The front-end web ui module. This consists of HTML and JS files that provide the user interface for our application. It's defined as a separate module in order to allow the front end team to iterate more quickly with back end services stubbed out. It's also consistent with our model of a flexible deployment strategy since it's conceivable that the front end application could reside on separate servers from the backend, although this won't be the case for our initial deployment.
 
 While maven is used to build this module, most of the work is actually done by grunt/npm. The resulting archive is referenced as a dependency from the we99-web module and overlayed with its resources to form a single web archive.
@@ -54,6 +54,10 @@ Resource | Description
 ---------|------------
 `src/main/resources` | Files in here wind up in the WAR's WEB-INF/classes folder. The Servlet Spec mandates that containers load resources from this path ahead of any JAR's in WEB-INF/lib
 `src/main/webapp` | Becomes the root of the webapp
+
+---
+
+# Note: The information here is out of date. The HTML/JS WAR and Servlet WAR have been combined. Stay tuned for updates.
 
 ## WE99 Specific Layout
 For the most part, WE99 follows the Maven Conventions. However, there are a few details worth highlighting to understand how the app comes together during the build. 
