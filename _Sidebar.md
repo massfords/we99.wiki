@@ -1,7 +1,7 @@
 [Home](https://github.com/massfords/we99/wiki)
 
 ### Project Layout
-* Build 
+* [Build](https://github.com/massfords/we99/wiki/Build)
 * [Modules](https://github.com/massfords/we99/wiki/Project-Modules)
 
 ### Architecture
