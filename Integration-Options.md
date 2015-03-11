@@ -1,0 +1,57 @@
+# Overview
+This page is an attempt at defining how teams will integrate. Based on a brief meeting with team World, we think there are three levels of integration that we could offer.
+
+Level 1: CSV files only
+Level 2: JSON files
+Level 3: Service calls
+
+The minimum requirement is Level 1. We'll have some mechanism where component A from a team will export the proscribed format and component B from another team will be able to parse that format and use the data. 
+
+# CSV Format
+The following rules must be supported by all CSV parsers and formatters
+* lines beginning with a # are comments and not part of the data
+* all rows must have the same number of columns
+* null values are represented by all whitespace chars for the cell
+* a value read from a cell is trimmed before becoming data
+* timestamps are represented as ISO 8601 Date-Time values
+
+## Example
+    # This is a comment
+    #
+    # The next two rows have the same data since whitespace is trimmed
+    0,  0,  1,  2, 3 , Compound-1 ,  2015-01-02T10:30:20Z
+    0,0,1,2,3,Compound-1,2015-01-02T10:30:20Z
+    #
+    # The next row doesn't have a compound, just empty space for that col
+    0,  0,  1,  2, 3 ,  ,  2015-01-02T10:30:20Z
+
+# Plate Map 
+Column | Data Type | Required | Description
+-------|-----------|----------|--------------
+row    | int       | yes      | row field for the well coordinate
+col    | int       | yes      | col field for the well coordinate
+well-type | COMP, POS, NEG, EMPTY | yes | indicates the type of the substance in the well
+label | string | no | user supplied label
+compound | string | no | name of the compound in the well
+quantity    | int       | yes, if units present      | works with units to specify the amount of the substance
+units    | ???       | yes, if quantity present      | works with quantity to specify the amount of the substance
+
+You can specify multiple compounds for a well by repeating the well's coordinates in 2 or more rows. The parsing code should know that additional entries append to the well as opposed to replace its current contents.
+
+## Example
+        #row, col, well-type, label, Compound, quantity, units
+        #
+        # This is a sparse CSV. We don't need to define entries for every single cell.
+        #
+        0, 0, NEG, A, H20, 5, PPM
+        0, 0, NEG, A, NaCl, 1, PPM
+        0, 1, COMP, A1, Cx, 1, PPM
+        0, 2, COMP, A1, Cx, 1, PPM
+        0, 3, COMP, A1, Cx, 1, PPM
+        0, 49, EMPTY,,,
+        2, 0, COMP, B, Cx, 1, PPM
+        2, 1, COMP, B, Cx, 1, PPM
+        2, 2, COMP, B, Cx, 1, PPM
+        2, 3, COMP, B, Cx, 1, PPM
+        2, 49, EMPTY,,,
+        50,50,EMPTY,,,
