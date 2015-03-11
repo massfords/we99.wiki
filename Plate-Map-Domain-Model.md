@@ -32,25 +32,3 @@ DoseUnits | An enum for the different units of measure (current values are place
 Protocol | Attribute of an experiment that may be used to search/aggregate data across multiple experiments (out of scope)
 Dose | An amount of a single Compound to put into a Well
 Compound | A named substance in the system. 
-
-
-        #row, col, well-type, label, Compound, quantity, units
-        #
-        # This is a sparse CSV. We don't need to define entries for every single cell.
-        # The PlateMap import code will look at the max dimension and determine which
-        # PlateTypes are eligible. If there aren't any eligible PlateTypes, then perhaps
-        # the system could create a one-off for just this map and let the user fill in
-        # the type details later.
-        #
-        0, 0, NEG, A, H20, 5, PPM
-        0, 0, NEG, A, NaCl, 1, PPM
-        0, 1, COMP, A1
-        0, 2, COMP, A1
-        0, 3, COMP, A1
-        0, 49, EMPTY,
-        2, 0, COMP, B
-        2, 1, COMP, B
-        2, 2, COMP, B
-        2, 3, COMP, B
-        2, 49, EMPTY,
-        50,50,EMPTY,
