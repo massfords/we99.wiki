@@ -1,29 +1,15 @@
 # Modules
 
-## we99-parent
-Parent module that aggregates all of its children. This is a good place to define properties or common dependencies for use in multiple child modules in order to avoid repeating yourself.
-
-## we99-test
-Contains some helper classes useful for unit and integration testing. This is mostly either a wrapper around some functionality in Jackson for doing JSON diffs or some simple syntactic sugar helper methods to make it a little less Java code to accomplish something.
-
-## we99-domain
-Core domain and service interfaces reside in this module. The domain classes are plain Java with JPA annotations that describe their relationships and how to persist them. The domain classes also have Jackson/JAXB annotations to assist with their marshaling/unmarshaling. 
-
-## we99-domain-impl
-Service implementations and supporting implementation classes live here. 
-
-Each service implementation class also has a corresponding Storage interface. This harkens back to the "DAO" layers of my youth. Again, these classes are largely CRUD operations and as such could all derive from the same base using generics. The primary reason to have this separate from the services is that it ensures that the transactions commit before the service call ends. In other words, the service will know if the TX failed before responding to the client.
-
-## we99-ddl
-Module for the dynamic generation of the DDL file for our H2 database. Also contains an integration test that exercises all of the core JPA CRUD logic. These tests are merely as a sanity check that you got the annotations correct. We'll likely have more interesting behavior related tests for the services.
-
-## we99-web-ui (merged into we99-web)
-The front-end web ui module. This consists of HTML and JS files that provide the user interface for our application. It's defined as a separate module in order to allow the front end team to iterate more quickly with back end services stubbed out. It's also consistent with our model of a flexible deployment strategy since it's conceivable that the front end application could reside on separate servers from the backend, although this won't be the case for our initial deployment.
-
-While maven is used to build this module, most of the work is actually done by grunt/npm. The resulting archive is referenced as a dependency from the we99-web module and overlayed with its resources to form a single web archive.
-
-## we99-web
-The web app module. There won't be any Java source in this module's main class path. Instead, it'll contain Integration Tests for our web services. The assets for the front end (JS and HTML files) will be over-layed via the Maven WAR plugin. Currently this happens automatically simply by adding the we99-web-ui WAR as a dependency.
+Module Name | Description
+------------|------------
+we99-parent |Parent module that aggregates all of its children. This is a good place to define properties or common dependencies for use in multiple child modules in order to avoid repeating yourself.
+we99-test | Contains some helper classes useful for unit and integration testing. 
+we99-util | General utility classes for use in other modules
+we99-domain | Core domain and service interfaces reside in this module. The domain classes are plain Java with Jackson/JAXB annotations to assist with their marshaling/unmarshaling. There are also service interfaces for interacting with the entities and storage interfaces for persisting them. 
+we99-jpa | Implementation of the storage interfaces that uses JPA. It also includes a separate set of JPA entities and code to map between the JPA entities and domain classes.
+we99-domain-impl | Service implementations and supporting implementation classes live here. This module has a direct dependency on the we99-jpa module but that's largely for some existing tests and default deployment option. This dependency could be refactored out to inject the storage implementation another way.
+we99-ddl | Module for the dynamic generation of the DDL file for our H2 database. 
+we99-web | he web app module. There won't be any Java source in this module's main class path. Instead, it'll contain Integration Tests for our web services. The assets for the front end (JS and HTML files) have been combined into this module in order to simplify the workflow for the front end devlopers.
 
 # Folder Structure
 Maven provides a default layout for the directories in modules. All of the modules in WE99 adhere to this layout and therefore don't require any special configuration. The one exception are for cases where there are generated files from plugins that don't place the files in the expected output directories.
