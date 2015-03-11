@@ -7,9 +7,11 @@ Module Name | Description
 `we99-util` | General utility classes for use in other modules
 `we99-domain` | Core domain and service interfaces reside in this module. The domain classes are plain Java with Jackson/JAXB annotations to assist with their marshaling/unmarshaling. There are also service interfaces for interacting with the entities and storage interfaces for persisting them. 
 `we99-jpa` | Implementation of the storage interfaces that uses JPA. It also includes a separate set of JPA entities and code to map between the JPA entities and domain classes.
-`we99-domain-impl` | Service implementations and supporting implementation classes live here. This module has a direct dependency on the we99-jpa module but that's largely for some existing tests and default deployment option. This dependency could be refactored out to inject the storage implementation another way.
+`we99-domain-impl` | Service implementations and supporting implementation classes live here. 
 `we99-ddl` | Module for the dynamic generation of the DDL file for our H2 database. 
 `we99-web` | he web app module. There won't be any Java source in this module's main class path. Instead, it'll contain Integration Tests for our web services. The assets for the front end (JS and HTML files) have been combined into this module in order to simplify the workflow for the front end devlopers.
+
+The we99-domain-impl module has a direct dependency on the we99-jpa module but that's largely for some existing tests and default deployment option. This dependency could be refactored out to inject the storage implementation another way. This type of flexibility isn't required for 1.0, but it should provide some confidences that we could swap out the storage layer for something like MongoDB if the db proved to be a bottleneck.
 
 # Folder Structure
 Maven provides a default layout for the directories in modules. All of the modules in WE99 adhere to this layout and therefore don't require any special configuration. The one exception are for cases where there are generated files from plugins that don't place the files in the expected output directories.
