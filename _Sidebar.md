@@ -11,6 +11,7 @@
 
 ### Documentation
 * [REST Services](https://github.com/massfords/we99/wiki/REST-Service-Documentation)
+* [Integration](https://github.com/massfords/we99/wiki/Integration-Options)
 
 ### Users/Security
 * [Account Creation](https://github.com/massfords/we99/wiki/Users:---Login-and-Create-Account)
