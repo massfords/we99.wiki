@@ -25,7 +25,9 @@ The following rules must be supported by all CSV parsers and formatters
     # The next row doesn't have a compound, just empty space for that col
     0,  0,  1,  2, 3 ,  ,  2015-01-02T10:30:20Z
 
-# Plate Map 
+# Plate Map
+Models the user's layout of a plate and also includes details on the contents of the wells. 
+
 Column | Data Type | Required | Description
 -------|-----------|----------|--------------
 row    | int       | yes      | row field for the well coordinate
@@ -55,3 +57,31 @@ You can specify multiple compounds for a well by repeating the well's coordinate
         2, 3, COMP, B, Cx, 1, PPM
         2, 49, EMPTY,,,
         50,50,EMPTY,,,
+
+# Plate Result
+Models the output from a device. The device would have accepted the PlateMap CSV above and output something like the records defined here.
+
+Column | Data Type | Required | Description
+-------|-----------|----------|--------------
+row    | int       | yes      | row field for the well coordinate
+col    | int       | yes      | col field for the well coordinate
+value | double | yes | value computed by the device
+label | string | no | label for the value. Some devices may compute multiple values for a well so the label is useful for disambiguating.
+measuredAt    | iso8601       | no      | timestamp for when the sample was taken
+
+## Example
+        # row, col, value, labels measuredAt
+        0, 0, 0.0, 0.1, 0.2, A, 2015-01-02T10:20:30.100Z
+        0, 0, 0.0, 0.1, 0.2, , 2015-01-02T10:20:30.100Z
+        0, 0, 0.0, 0.1, 0.2, , 2015-01-02T10:20:30.100Z
+        #
+        0, 1, 1.0, ,2015-01-02T10:20:30.100Z
+        0, 2, 2.0, ,2015-01-02T10:20:30.100Z
+        0, 3, 3.0, ,2015-01-02T10:20:30.100Z
+        0, 4, 4.0, ,2015-01-02T10:20:30.100Z
+        #
+        1, 0, 10.0, ,2015-01-02T10:20:30.100Z
+        1, 1, 11.0, ,2015-01-02T10:20:30.100Z
+        1, 2, 12.0, ,2015-01-02T10:20:30.100Z
+        1, 3, 13.0, ,2015-01-02T10:20:30.100Z
+        1, 4, 14.0, ,2015-01-02T10:20:30.100Z
