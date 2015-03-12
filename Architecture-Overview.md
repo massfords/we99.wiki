@@ -4,32 +4,39 @@ Our overall vision is to create a web application that can assist scientists wit
 # Diagram
 ![architecture diagram](https://raw.githubusercontent.com/massfords/we99/master/docs/architecture.png)
 
-As a standard web app, we expect to see a Model, View, and Controller. This pattern is represented in the diagram where the model is the database that stores all of the data for the plates and the associated experiments. The controller part is the REST web services that provide all of the operations necessary to create and modify experiment data. Finally, the presentation layer is implemented in a HTML and Javascript and interacts with the controllers though standard AJAX/HTTP calls.
+The app is divided into three main components. 
+1. Web interface that the Admins and Scientists use
+2. REST services that provide access to the plates and experiment data
+3. Storage layer that handles the persistence of the domain objects
 
 # Technology choices
 
-## Model
-The data components in the application are modeled as plain Java Beans. The beans are named using domain in accordance with domain specific terms in order to better associate the data models with real world tasks needed to be done by the domain experts.
+## Domain Model
+The domain model is implemented as simple POJO's with annotations to support serializing them to and from JSON. 
 
-The domain model uses the standard JPA annotations in order to be able to create a declarative persistence layer for the application. While this persistence layer is primarily focused on a relational database implementation, it's not strictly required. It's conceivable for the customer to swap the persistence layer out at a future point in favor of another implementation without having to undertake a complete rewrite. This is the declarative nature of the persistence model. At best, it is loosely coupled to a relational database.
-
-## Controller
-The controller portion of the application is implemented via REST services. The service classes are implemented using the JAXRS standard specification. As such, they will run in any JAXRS compliant container. Furthermore, the services can be exercised by any REST client capable of producing the documented JSON and sending it to the documented URI's. 
+## Services
+The service layer is modeled using Java interfaces that are annotated with JAXRS annotations. Apache CXF provides the framework for deploying the implementations as RESTful services.
 
 One added benefit of using the standard JAXRS annotations is that we can leverage the capabilities provided by one popular implementation (Apache CXF) in order to provide strongly typed client API's in order to assist with future integrations. Obviously future integrators are free to choose any library that suits their needs, but if they happen to choose Apache CXF or a similarly compatible library, then they can use our interfaces directly in order to generate dynamic proxies to invoke our services. 
 
-## View
-The view component of the application is an application based on Angular JS. This framework is an open source HTML 5 framework from Google. The application will have knowledge of the set of permissions in the application and render the UI accordingly. It will exercise the service components and allow the user to interact with the plates and experiment results. All of the interactions from the client to the server will be accomplished through the standard REST service interfaces. 
+## Storage
+The application storage is modeled using interfaces that define all of the basic CRUD and listing operations. This approach provides a layer of abstraction between the services and the underlying storage such that the core domain model and its services aren't tightly coupled to a relational database.
 
-## Components
-Both the front-end and back-end are design by contract. The REST services provide sufficient annotations and documentations to enable the implementations of a full application. The front-end will extract each of its service calls to a well defined service interface that could be swapped for a different implementation.
+The initial implementation of the storage interfaces is provided by a set of JPA entities that mirror the domain classes. These entities are Java classes that are annotated with JPA annotations in order to handle the persistence in a declarative fashion. None of the JPA concepts have leaked into the interface signatures so it's conceivable that we could offer a completely different persistence provider if desired. 
 
-## Database Vendor
-The default database vendor is the H2 project. This is a SQL 92 compliant database that has wide support across major libraries like Hibernate and the Java Persistence Architecture. The key thing to consider with a database vendor is whether you're locked into the database vendor through some vendor specific API. Specifically, is there some touch point with the vendor where the host application is interacting with the DB host in an interface that is not part of a standard interface like JDBC or JPA. 
+### JPA Provider
+Hibernate provides the implementation of the JPA specification. The storage implementation leverages a few Hibernate specific extensions but for the most part the entities are modeled with the standard JPA annotations. These extended annotations are not critical for the application's function and could be removed or replaced with another vendor (OpenJPA) if there were some need to migrate to another provider.
+
+### Database  
+The default database vendor is the H2 project. This is a SQL 92 compliant database that has wide support across major libraries like Hibernate and JPA. 
 
 Being vendor agnostic is a key design principle with WE99. We'll avoid any vendor specific queries or other enhancements. No vendor specific SQL, no stored procedures, and no assumptions about the platform executing our queries. This vendor agnostic layer is provided largely for free via the Java Persistence Architecture API. We can encode our DB access into our entities via annotations and an abstract query language that has late binding to a vendor specific query language at running. 
 
-The initial deployment of WE99 is designed to scale vertically as opposed to horizontally. This could change by rethinking the persistence layer to introduce an abstraction layer for JPA. This indirection would make it easier to swap out a traditional RDBMS with a NoSQL approach if needed. While there's still some work to do to support this, it's isolated to the service implementations and not part of the core interface with the presentation layer.
+### Scaling
+The initial deployment of WE99 is designed to scale vertically as opposed to horizontally. This could change by substituting the persistence layer with a NoSQL implementation. 
+
+## User interface
+The interface component of the application is an application based on Angular JS. This framework is an open source HTML 5 framework from Google. The application will have knowledge of the set of permissions in the application and render the UI accordingly. It will exercise the service components and allow the user to interact with the plates and experiment results. All of the interactions from the client to the server will be accomplished through the standard REST service interfaces. 
 
 # Tech Stack
 ### Management/Collaboration
