@@ -6,8 +6,8 @@ The service interface for getting and setting the settings models each of the se
 
 Resource | Description
 ---------|-------------
-/settings/email/config | Configuration of the SMTP host/port, username, password, and from address for all emails sent from the system
-/settings/email/filter | The regular expression filter used during the account creation process to limit sign up to users with emails that satisfy this expression
+`/settings/email/config` | Configuration of the SMTP host/port, username, password, and from address for all emails sent from the system
+`/settings/email/filter` | The regular expression filter used during the account creation process to limit sign up to users with emails that satisfy this expression
 
 See the REST documentation for sample payloads. Each of the services will have a reasonable default behavior, although the EmailConfig bean is not configured with a password by default.
 
