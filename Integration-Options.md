@@ -1,9 +1,9 @@
 # Overview
 This page is an attempt at defining how teams will integrate. Based on a brief meeting with team World, we think there are three levels of integration that we could offer.
 
-Level 1: CSV files only
-Level 2: JSON files
-Level 3: Service calls
+- Level 1: CSV files only
+- Level 2: JSON files
+- Level 3: Service calls
 
 The minimum requirement is Level 1. We'll have some mechanism where component A from a team will export the proscribed format and component B from another team will be able to parse that format and use the data. 
 
