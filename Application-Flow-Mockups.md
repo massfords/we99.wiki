@@ -15,7 +15,7 @@ The scientist has 3 Options.
 
 **Normalize within plate**
 
-This option will normalize the data for each plate against the controls on each plate. Normalizations will be conducted as follows
+This option will normalize the data for each plate against the controls on each plate. The 0% activation will be the average of the negative controls and the 100% activation will be the positive control average. Normalizations will be conducted as follows
 
 
 ![activation]
@@ -26,9 +26,21 @@ This option will normalize the data for each plate against the controls on each 
 
 **Normalize over plate set**
 
-This option will normalize the data for all plates against the controls for all plates.
+This option will normalize the data for all plates against the controls for all plates.The 0% activation will be the average of the negative controls and the 100% activation will be the positive control average.
+
+**Do not Normalize**
+
+This option will use the raw data uploaded without normalization.The 0% activation will be the average of the lowest response value and the 100% activation will be the average of the highest response value.
+
+### Curve Fit Parameters
+Curve fitting will be performed using the standard Hill Equation (four parameter logistic curve)
+
+![HillEquation](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/HillEquation.png) 
 
 ![UpLoadResults](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/UploadResults.png) 
+
+
+
 
 ### Results Load Settings
 
