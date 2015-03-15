@@ -58,12 +58,11 @@ The user can select
 
 ![UpLoadResults](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/UploadResults.png) 
 
+### Analysis Page
+![Analysis](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/AnalysisAndLoadResults.png) 
+### Dose Response Curve
 
 
-
-### Results Load Settings
-
-### Loading Results
 
 
 ![DoseResponse]
