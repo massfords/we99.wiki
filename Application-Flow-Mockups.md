@@ -33,7 +33,7 @@ This option will normalize the data for all plates against the controls for all 
 This option will use the raw data uploaded without normalization.The lowest % activation will be the average of the lowest response value and the 100% activation will be the average of the highest response value.
 
 ### Curve Fit Parameters
-Curve fitting will be performed using the standard Hill Equation (four parameter logistic curve). Curve fitting is performed using non-linear regression with the Levenberg-Marquardt algorithm.
+Curve fitting will be performed using the standard Hill Equation (four parameter logistic curve). Using the hill equation we will use non-linear regression with the Levenberg-Marquardt algorithm.
 
 ![HillEquation](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/HillEquation.png)
 
