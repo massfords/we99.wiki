@@ -38,15 +38,21 @@ Curve fitting will be performed using the standard Hill Equation (four parameter
 ![HillEquation](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/HillEquation.png)
 
 **Response** - is the measured response.
+
 **Bottom** - is the minimum response.
+
 **Top** - is the maximum response.
-**EC50** - is the concentration at 50% response
-**X** - is the log of the concentration
-**Hill Slope** - is the Hill coefficient 
+
+**EC50** - is the concentration at 50% response.
+
+**X** - is the log of the concentration.
+
+**Hill Slope** - is the Hill coefficient. 
 
 The user can select 
 
 **Best Fit** - float all parameters, allows algorithm to automatically fit any value.
+
 **Lock Fit Parameters** - define parameters for Bottom, Top, and Slope
 
 
