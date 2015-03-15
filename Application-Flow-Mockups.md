@@ -7,6 +7,14 @@
 ## Experiment / Results Details
 ![MyExperiments](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/Experiments.png) 
 
+### Loading Results
 To Load the result files for your experiments select Load Results from the Available Experiments page.
+![UpLoadResults](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/UploadResults.png) 
 
-![UploadResults](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/DoseResponseView.png) 
+### Results Load Settings
+
+### Loading Results
+
+
+![DoseResponse]
+(https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/DoseResponseView.png) 
