@@ -20,6 +20,6 @@
 * [Admin Settings](https://github.com/massfords/we99/wiki/Admin-Settings)
 
 ### Plate Map Editor
-* [Application Flow] (https://github.com/massfords/we99/wiki/Plate-Editor-Mockups)
+* [Application Flow] (https://github.com/massfords/we99/wiki/Application-Flow-Mockups)
 * [Mockups](https://github.com/massfords/we99/wiki/Plate-Editor-Mockups)
 * [Dose Response Curves](https://github.com/massfords/we99/wiki/Creating-Plates-for-Dose-Response)
