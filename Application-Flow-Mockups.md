@@ -76,4 +76,4 @@ The user also has the option to modify the fit parameters. However this will cha
 When the user selects the HeatMaps Link heatmaps for all the plates in the run can be viewed. Thumbnail images of all the plates in the set are available. The user can select a plate and get an editing view. The user can "knock out" wells by double clicking on the well. In addition the Z prime is provided for the plate and also the plate set. A table of the Z scores for the plate against local controls and for the plate against all controls can be obtained from a dropdown. The user can save the changes.
 
 ![SingleHeatMap]
-(https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/PlateMapSingle.png) 
+(https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/PlateMapSinge.png) 
