@@ -82,6 +82,8 @@ The Z’ (Z-prime) statistic is widely used as a measure of assay quality, showi
 
 **Z Score**
 
+![Z Scire](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/ZScore.png) 
+
 ![SingleHeatMap]
 (https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/PlateMapSinge.png) 
 
