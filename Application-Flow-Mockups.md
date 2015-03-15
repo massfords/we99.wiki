@@ -11,7 +11,8 @@ To Load the result files for your experiments select Load Results from the Avail
 
 ### Results Load Settings
 The scientist needs to select how the results should be normalized for analysis.
-The scientist has 3 Options
+The scientist has 3 Options.
+
 **Normalize within plate**
 This option will normalize the data for each plate against the controls on each plate. Normalizations will be conducted as follows
 
