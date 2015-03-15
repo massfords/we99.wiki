@@ -5,4 +5,4 @@
 ![Results](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/DoseResponseResultsViews.png) 
 
 ## Experiment / Results Details
-![MyExperiments](https://github.com/massfords/we99/blob/master/docs/mockups/MockupFiles/Experiments.png) 
+![MyExperiments](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/Experiments.png) 
