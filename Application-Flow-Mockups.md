@@ -77,3 +77,10 @@ When the user selects the HeatMaps Link heatmaps for all the plates in the run c
 
 ![SingleHeatMap]
 (https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/PlateMapSinge.png) 
+
+**All Heat Maps**
+The user can select to view all the heat maps as an omni map or as a series of plate maps arranged in a grid.This gives the user a visual compare of all the heatmaps
+
+![OmniMap]
+(https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/PlateMapMultiple.png) 
+ 
