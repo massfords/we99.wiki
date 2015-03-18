@@ -15,7 +15,7 @@ The scientist has 3 Options.
 
 **Normalize within plate**
 
-This option will normalize the data for each plate against the controls on each plate. The 0% activation will be the average of the negative controls and the 100% activation will be the positive control average. Normalizations will be conducted as follows
+This option will normalize the data for each plate against the controls on each plate. The 0% activation will be the mean of the negative controls and the 100% activation will be mean of the positive control. Normalizations will be conducted as follows
 
 
 ![activation]
@@ -26,28 +26,41 @@ This option will normalize the data for each plate against the controls on each 
 
 **Normalize over plate set**
 
-This option will normalize the data for all plates against the controls for all plates.The lowest % activation will be the average of the negative controls and the 100% activation will be the positive control average.
+This option will normalize the data for all plates against the controls for all plates.The 0% activation will be the mean of the negative controls across **ALL** plates and the 100% activation will be the mean of the positive controls across **ALL** plates.
 
 **Do not Normalize**
 
-This option will use the raw data uploaded without normalization.The lowest % activation will be the average of the lowest response value and the 100% activation will be the average of the highest response value.
+This option will use the raw data uploaded without normalization.Does not use control wells. The 0% activation will be the mean of the lowest response value of the compound wells across **ALL** plates and the 100% activation will be the mean of the highest response value of compound wells across **ALL** Plates.
 
 ### Curve Fit Parameters
-Curve fitting will be performed using the standard Hill Equation (four parameter logistic curve). Using the hill equation we will use non-linear regression with the Levenberg-Marquardt algorithm.
+Curve fitting will be performed against the standard Hill Equation (four parameter logistic curve). Curve fitting will use non-linear regression with the Levenberg-Marquardt algorithm.
 
 ![HillEquation](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/HillEquation.png)
 
 **Response** - is the measured response.
 
-**Bottom** - is the minimum response.
+**Bottom (Fixed/Float)** - is the minimum response value.
 
-**Top** - is the maximum response.
+This value depends on the manner in which the results are normalized. If across all plates it is the mean of the negative control wells for the plate set. If not normalized it is the mean result of the lowest concentration of the compound.
 
-**EC50** - is the concentration at 50% response.
+**Top(Fixed/Float)** - is the maximum response.
 
-**X** - is the log of the concentration.
+This value depends on the manner by which the results are normalized. If across all plates in the set it is the mean of positive control wells for the plate set. If not normalized it is the mean result of the highest concentration of the compound. It is a parameter and can be fixed or float (allowed to change during regression)
 
-**Hill Slope** - is the Hill coefficient. 
+**EC50 (Fixed/Float)** - is the concentration at 50% response.
+
+This value will be calculated from the curve fitting. It is a parameter and can be fixed or float (allowed to change during regression).This value is a parameter and can be fixed or floated.
+
+**X (Independent Variable)** - is the log of the concentration.
+
+The dose/concentration of the compound is found form the DOSE value of the well for the compound under study. This value will be log10 of the dose of the compound so that the curve takes a sigmoidal shape.
+
+**Hill Slope(Fixed/Float)** - is the Hill coefficient. 
+
+The Hill Slope is related to the steepness of the curve. This is a parameter and can be fixed or floated.
+
+
+The normalized values for the readings "Points" will be plotted. The std deviation of replicate wells can be used to draw error bars on the dose response curve.
 
 The user can select 
 
@@ -68,6 +81,7 @@ When the user selects the Dose Response Link dose response curves for all the co
 
 The user can "knock out" outlier points by double clicking on the graph to flag the point for "knock out"
 The user also has the option to modify the fit parameters. However this will change the fit settings for all curves.
+NOTE: knocking out a point will knock out all values of the point if the point is the mean of the reading for replicate wells.
 
 ![DoseResponse]
 (https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/DoseResponseView.png) 
