@@ -6,7 +6,8 @@
 
 ## Experiment / Results Details
 ### Loading Results
-To Load the result files for your experiments select Load Results from the Available Experiments page.
+To Load the result files for your experiments select Load Results from the Available Experiments page. The raw results will be stored in the database along with results after any normalization(See Below).
+
 ![MyExperiments](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/Experiments.png) 
 
 ### Results Load Settings
@@ -82,6 +83,8 @@ When the user selects the Dose Response Link dose response curves for all the co
 The user can "knock out" outlier points by double clicking on the graph to flag the point for "knock out"
 The user also has the option to modify the fit parameters. However this will change the fit settings for all curves.
 NOTE: knocking out a point will knock out all values of the point if the point is the mean of the reading for replicate wells.
+
+When the curve is fitted the Parameters of the curve will be stored (TOP,BOTTOM,LogEC50, Slope) so that the curve can be redrawn without having to recalculate the curve fit.
 
 ![DoseResponse]
 (https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/DoseResponseView.png) 
