@@ -1,14 +1,20 @@
 # Experiment / Plate Sets
 ![PlateSets](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/CreateExpPlateSets.png)
 
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/CreateExpPlateSets.png)
+
 # Experiment / Results
 ![Results](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/DoseResponseResultsViews.png) 
+
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/DoseResponseResultsViews.png) 
 
 ## Experiment / Results Details
 ### Loading Results
 To Load the result files for your experiments select Load Results from the Available Experiments page. The raw results will be stored in the database along with results after any normalization(See Below).
 
 ![MyExperiments](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/Experiments.png) 
+
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/Experiments.png) 
 
 ### Results Load Settings
 The scientist needs to select how the results should be normalized for analysis.
@@ -72,10 +78,15 @@ The user can select
 
 ![UpLoadResults](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/UploadResults.png) 
 
+[Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/UploadResults.png) 
+
 ### Analysis Page
 After the results are loaded the user can access the Analysis Page. From here the user can view experiment heatmaps and dose response curves. A summary of the compound results is also provided.
 
 ![Analysis](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/AnalysisAndLoadResults.png) 
+
+![Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/MockupFiles/AnalysisAndLoadResults.png) 
+
 
 ### Dose Response Curve
 When the user selects the Dose Response Link dose response curves for all the compounds in the experiment can be viewed. Thumbnail images of all the compound dose response curves are provided. The user can select a compound to perform further analysis.
