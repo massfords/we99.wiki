@@ -33,7 +33,8 @@ Column | Data Type | Required | Description
 row    | int       | yes      | row field for the well coordinate
 col    | int       | yes      | col field for the well coordinate
 well-type | COMP, POS, NEG, EMPTY | yes | indicates the type of the substance in the well
-label | string | no | user supplied label
+label-name | string | no | user supplied label name
+label-value | string | no | user supplied label value
 compound | string | no | name of the compound in the well
 quantity    | int       | yes, if units present      | works with units to specify the amount of the substance
 units    | ???       | yes, if quantity present      | works with quantity to specify the amount of the substance
@@ -41,22 +42,30 @@ units    | ???       | yes, if quantity present      | works with quantity to sp
 You can specify multiple compounds for a well by repeating the well's coordinates in 2 or more rows. The parsing code should know that additional entries append to the well as opposed to replace its current contents.
 
 ## Example
-        #row, col, well-type, label, Compound, quantity, units
+        #row, col, well-type, label-name, label-value, Compound, quantity, units
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
-        0, 0, NEG, A, H20, 5, PPM
-        0, 0, NEG, A, NaCl, 1, PPM
-        0, 1, COMP, A1, Cx, 1, PPM
-        0, 2, COMP, A1, Cx, 1, PPM
-        0, 3, COMP, A1, Cx, 1, PPM
-        0, 49, EMPTY,,,
-        2, 0, COMP, B, Cx, 1, PPM
-        2, 1, COMP, B, Cx, 1, PPM
-        2, 2, COMP, B, Cx, 1, PPM
-        2, 3, COMP, B, Cx, 1, PPM
-        2, 49, EMPTY,,,
-        50,50,EMPTY,,,
+        0, 0, NEG, A, 123, H20, 5, PPM
+        0, 0, NEG, A, 123, NaCl, 1, PPM
+        0, 1, COMP, A1, 123, Cx, 1, PPM
+        0, 2, COMP, A1, 123, Cx, 1, PPM
+        0, 3, COMP, A1, 123, Cx, 1, PPM
+        0, 49, EMPTY,,,,
+        2, 0, COMP, B, 123, Cx, 1, PPM
+        2, 1, COMP, B, 123, Cx, 1, PPM
+        2, 2, COMP, B, 123, Cx, 1, PPM
+        2, 3, COMP, B, 123, Cx, 1, PPM
+        2, 49, EMPTY,,,,
+        50,50,EMPTY,,,,
+
+## Example with repeated values
+There are two options for specifying multiple Compounds or multiple Labels within a well mapping. The first is shown above where we repeat the entry for the 0,0 well with different compounds. 
+
+The second option is shown below. In this option the CSV repeats the entries for the Compound fields to specify both water and salt for the well at 0,0. 
+
+        #row, col, well-type, label-name, label-value, Compound, quantity, units
+        0, 0, NEG, A, 123, H20, 5, PPM, NaCl, 1, PPM
 
 # Plate Result
 Models the output from a device. The device would have accepted the PlateMap CSV above and output something like the records defined here.
