@@ -25,8 +25,8 @@ The following rules must be supported by all CSV parsers and formatters
     # The next row doesn't have a compound, just empty space for that col
     0,  0,  1,  2, 3 ,  ,  2015-01-02T10:30:20Z
 
-# Plate Map
-Models the user's layout of a plate and also includes details on the contents of the wells. 
+# Plate Map with Compounds
+Models the user's layout of a plate and also includes details on the contents of the wells. This format is the intended output of the Plate Map Wizard feature from another team. The plate mapping process allows the user to create a logical mapping of wells on a plate with symbolic names for their contents. A secondary data file provides the mapping of the symbolic names to actual compounds and doses. This interchange format represents the combination of those two elements in order to provide an input file that is suitable for creating a new Plate instance for an experiment.
 
 Column | Data Type | Required | Description
 -------|-----------|----------|--------------
@@ -35,7 +35,7 @@ col    | int       | yes      | col field for the well coordinate
 well-type | COMP, POS, NEG, EMPTY | yes | indicates the type of the substance in the well
 label-name | string | no | user supplied label name
 label-value | string | no | user supplied label value
-compound | string | no | name of the compound in the well
+compound | string | yes | name of the compound in the well
 quantity    | int       | yes, if units present      | works with units to specify the amount of the substance
 units    | ???       | yes, if quantity present      | works with quantity to specify the amount of the substance
 
