@@ -1,5 +1,5 @@
 # Experiment / Plate Sets
-![PlateSets](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/CreateExpPlateSets.png)
+![PlateSets](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/SetUpPlates.png)
 
 [Full Size](https://github.com/massfords/we99/blob/master/docs/mockups/ApplicationPages/SetUpPlates.png)
 
