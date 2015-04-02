@@ -25,7 +25,7 @@ The following rules must be supported by all CSV parsers and formatters
     # The next row doesn't have a compound, just empty space for that col
     0,  0,  1,  2, 3 ,  ,  2015-01-02T10:30:20Z
 
-# Plate Map (Plain)
+# Plate Template 
 Models the user's layout of a plate. This format is the intended output of the Plate Map Wizard feature from another team but prior to the point where it is merged with the Compound Mappings File. The plate mapping process allows the user to create a logical mapping of wells on a plate with symbolic names for their contents. 
 
 Column | Data Type | Required | Description
