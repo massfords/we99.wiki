@@ -76,20 +76,20 @@ units    | ???       | yes, if quantity present      | works with quantity to sp
 You can specify multiple compounds for a well by repeating the well's coordinates in 2 or more rows. The parsing code should know that additional entries append to the well as opposed to replace its current contents.
 
 ## Example
-        #row, col, well-type, label-name, label-value, Compound, quantity, units
+        #row, col, well-type, label-name, label-value, Compound, quantity, [units, defaults to MICRO]
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
-        0, 0, NEG, A, 123, H20, 5, PPM
-        0, 0, NEG, A, 123, NaCl, 1, PPM
-        0, 1, COMP, A1, 123, Cx, 1, PPM
-        0, 2, COMP, A1, 123, Cx, 1, PPM
-        0, 3, COMP, A1, 123, Cx, 1, PPM
+        0, 0, NEG, A, 123, H20, 5.0, PICO
+        0, 0, NEG, A, 123, NaCl, 1.0,
+        0, 1, COMP, A1, 123, Cx, 1.0,
+        0, 2, COMP, A1, 123, Cx, 1.0,
+        0, 3, COMP, A1, 123, Cx, 1.0,
         0, 49, EMPTY,,,,
-        2, 0, COMP, B, 123, Cx, 1, PPM
-        2, 1, COMP, B, 123, Cx, 1, PPM
-        2, 2, COMP, B, 123, Cx, 1, PPM
-        2, 3, COMP, B, 123, Cx, 1, PPM
+        2, 0, COMP, B, 123, Cx, 1.0, MICRO
+        2, 1, COMP, B, 123, Cx, 1.0, NANO
+        2, 2, COMP, B, 123, Cx, 1.0, 
+        2, 3, COMP, B, 123, Cx, 1.0, 
         2, 49, EMPTY,,,,
         50,50,EMPTY,,,,
 
