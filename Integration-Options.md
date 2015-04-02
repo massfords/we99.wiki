@@ -28,6 +28,8 @@ The following rules must be supported by all CSV parsers and formatters
 # Plate Template 
 Models the user's layout of a plate. This format is the intended output of the Plate Map Wizard feature from another team but prior to the point where it is merged with the Compound Mappings File. The plate mapping process allows the user to create a logical mapping of wells on a plate with symbolic names for their contents. 
 
+There will be a special label value named "compound" that tells us which compound to use. 
+
 Column | Data Type | Required | Description
 -------|-----------|----------|--------------
 row    | int       | yes      | row field for the well coordinate
@@ -43,16 +45,16 @@ You can specify multiple labels for a well by repeating the well's coordinates i
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
-        0, 0, NEG, A, 123
-        0, 0, NEG, B, 456
-        0, 1, COMP, A1, 123
-        0, 2, COMP, A1, 123
-        0, 3, COMP, A1, 123
-        0, 49, EMPTY,,
-        2, 0, COMP, B, 123
-        2, 1, COMP, B, 123
-        2, 2, COMP, B, 123
-        2, 3, COMP, B, 123
+        0, 0, NEG, compound, A
+        0, 0, NEG, compound, B
+        0, 1, COMP, compound, C
+        0, 2, COMP, compound, D
+        0, 3, COMP, compound, E
+        0, 49, EMPTY, , F
+        2, 0, COMP, compound, G
+        2, 1, COMP, compound, H
+        2, 2, COMP, compound, I
+        2, 3, COMP, compound, J
         2, 49, EMPTY,,
         50,50,EMPTY,,
 
