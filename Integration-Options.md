@@ -50,7 +50,7 @@ You can specify multiple labels for a well by repeating the well's coordinates i
         0, 1, COMP, compound, C
         0, 2, COMP, compound, D
         0, 3, COMP, compound, E
-        0, 49, EMPTY, , F
+        0, 49, EMPTY, , 
         2, 0, COMP, compound, G
         2, 1, COMP, compound, H
         2, 2, COMP, compound, I
