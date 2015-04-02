@@ -73,15 +73,20 @@ compound | string | yes | name of the compound in the well
 quantity    | int       | yes, if units present      | works with units to specify the amount of the substance
 units    | ???       | yes, if quantity present      | works with quantity to specify the amount of the substance
 
-You can specify multiple compounds for a well by repeating the well's coordinates in 2 or more rows. The parsing code should know that additional entries append to the well as opposed to replace its current contents.
+TBD: 
+- the only standard label name is 'compound'
+- rows are additive 
+- coordinate and well type are required and well type cannot change
+- labels and compounds are optional and additive to a map of labels/compounds each keyed by their names
+
 
 ## Example
         #row, col, well-type, label-name, label-value, Compound, quantity, [units, defaults to MICRO]
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
-        0, 0, NEG, A, 123, H20, 5.0, PICO
-        0, 0, NEG, A, 123, NaCl, 1.0,
+        0, 0, NEG, temp, 20, H20, 5.0, PICO
+        0, 0, NEG, temp, 20, NaCl, 1.0,
         0, 1, COMP, A1, 123, Cx, 1.0,
         0, 2, COMP, A1, 123, Cx, 1.0,
         0, 3, COMP, A1, 123, Cx, 1.0,
