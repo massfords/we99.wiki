@@ -41,7 +41,7 @@ label-value | string | no | user supplied label value
 You can specify multiple labels for a well by repeating the well's coordinates in 2 or more rows OR by repeating the label's name/value pairings. 
 
 ## Example
-        #row, col, well-type, label-name, label-value, Compound, quantity, units
+        #row, col, well-type, (label-name, label-value)+
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
