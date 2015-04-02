@@ -45,16 +45,16 @@ You can specify multiple labels for a well by repeating the well's coordinates i
         #
         # This is a sparse CSV. We don't need to define entries for every single cell.
         #
-        0, 0, NEG, compound, A
-        0, 0, NEG, compound, B
-        0, 1, COMP, compound, C, other, foo
-        0, 2, COMP, compound, D
-        0, 3, COMP, compound, E
+        0, 0, NEG, compound, A1
+        0, 0, NEG, compound, B1
+        0, 1, COMP, compound, C1, other, foo
+        0, 2, COMP, compound, C1
+        0, 3, COMP, compound, E1
         0, 49, EMPTY, , 
-        2, 0, COMP, compound, G
-        2, 1, COMP, compound, H
-        2, 2, COMP, compound, I
-        2, 3, COMP, compound, J
+        2, 0, COMP, compound, G1
+        2, 1, COMP, compound, G1
+        2, 2, COMP, compound, H1
+        2, 3, COMP, compound, H1
         2, 49, EMPTY,,
         50,50,EMPTY,,
 
