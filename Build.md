@@ -5,6 +5,12 @@ Building the system with all tests is done as follows:
 
 `   mvn clean install`
 
+## Building with code coverage
+The project is setup with Atlassian Clover in order to provide code coverage and complexity metrics. While this is a commercially licensed tool, it offers excellent configuration options in order to avoid including generated methods in the analysis. 
+
+`   mvn clean clover2:setup verify clover2:aggregate clover2:clover`
+
+
 # Front End Build
 
 ## Requirements:
