@@ -31,29 +31,29 @@ The system takes advantage of role based security. It is implemented in the back
 
 #Stack and Libraries
 ##Front-End (shipped):
-•	AngularJS
-•	Bootstrap 3
-•	Angular-UI
-•	Smart-Table
-•	D3
+*AngularJS
+* Bootstrap 3
+* Angular-UI
+* Smart-Table
+* D3
 ##Front-End (development):
-•	Yeoman
-•	Grunt
-•	Karma / Jasmine
-•	Protractor
-•	Bower
+* Yeoman
+* Grunt
+* Karma / Jasmine
+* Protractor
+* Bower
 ##Back-End (shipped):
-•	Maven
-•	Spring
-•	Spring Security
-•	JAXRS
-•	Jetty
-•	H2
-•	Python
-•	NumPy
+* Maven
+* Spring
+* Spring Security
+* JAXRS
+* Jetty
+* H2
+* Python
+* NumPy
 ##Back-End (development):
-•	Clover
-•	JUnit
+* Clover
+* JUnit
 
 #File Structure
 
@@ -85,25 +85,27 @@ https://github.com/massfords/we99/wiki/Project-Modules#folder-structure
 The front end is based off of the Yeoman Angular Generator. You can find full details in the following link: http://yeoman.io/codelab/review-generated-files.html
 
 Key details include:
-•	index.html – where all the javascript is linked
-•	app.js – where all the angular routes and main configurations reside.
-•	scripts/ - folder with all the js files
-•	views/ - folder with the angular templates
-•	styles/ - folder holding all the css
+* index.html – where all the javascript is linked
+* app.js – where all the angular routes and main configurations reside.
+* scripts/ - folder with all the js files
+* views/ - folder with the angular templates
+* styles/ - folder holding all the css
 
 #REST Service Calls
 The service calls that connect the front end to the back end generally follow REST practices but not entirely. Calls are generally formed as such:
 VERB http://<<server>>/services/rest/<<object>>/<<id>>
 where:
-•	VERB – HTTP verb (GET, PUT, POST, DELETE)
-•	server – the address of the backend server
-•	object – the object in question, e.g., the object for getting a list of experiments is experiment.
-•	id – the id of the object if a particular object is being queried.
+* VERB – HTTP verb (GET, PUT, POST, DELETE)
+* server – the address of the backend server
+* object – the object in question, e.g., the object for getting a list of experiments is experiment.
+* id – the id of the object if a particular object is being queried.
 The main deviations from the REST practice is as follows:
 1.	We use PUT for creation of a new item and POST to an update an existing item.
 2.	when querying for a list of items, instead of returning a list, we return a json object. This lets us also provide metadata such as the total count, page, and offset details.
 The REST interface is implemented using JAXRS. See the below slide for more details:
-[img]
+
+![JAXRS](http://imgur.com/0Csljxf)
+
 For a list of rest service calls, please load up the server and refer to the swagger page (assuming you are running the server on localhost port 8080):
 http://localhost:8080/we99/swagger/?url=http://localhost:8080/we99/services/rest/api-docs
 
