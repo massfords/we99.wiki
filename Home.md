@@ -9,18 +9,22 @@ If you're here looking to kick the tires, then perhaps start your tour from the 
 # Getting Started
 This guide will get you quickly up to speed with the WE99 Dose Response Analysis System so you can start contributing. The system is a web application that relies on a java server backend and an AngularJS-based frontend. You can find and clone the repository from here: https://github.com/massfords/we99
 Building the server. Begin your new life with these Twelve Simple Steps:
-1. 1. Install Maven
-1. 1. Install NPM
-1. 1. Install Bower
-1. 1. Install Python and NumPy
-1. 1. Clone the repo onto your machine: https://github.com/massfords/we99. I will assume for now that this is (/home/jharvard /we99)
-1. 1. go into the parent folder (/home/jharvard /we99) and run: “mvn clean install”
-1. 1. Let the program install
-1. 1. Go into the web module’s front end code (/home/jharvard/we99/we-99-web/src/main)
-1. 1. Install the NPM dependencies by running ‘npm install’
-1. 1. Install the Bower dependencies by running ‘bower install’
-1. 1. Load up the server. In the directory /home/jharvard/we99/we99-web’ run: ‘mvn  jetty:run’
-1. 1. You’re all set. Assuming default settings you should now be able to see the site at: http://localhost:8080/we99
+
+1.	Install Maven
+2.	Install NPM
+3.	Install Bower
+4.	Install Python and NumPy
+5.	Clone the repo onto your machine: https://github.com/massfords/we99. I will assume for now that this is (/home/jharvard /we99)
+6.	go into the parent folder (/home/jharvard /we99) and run:
+“mvn clean install”
+7.	Let the program install
+8.	go into the web module’s front end code (/home/jharvard/we99/we-99-web/src/main)
+9.	Install the NPM dependencies by running ‘npm install’
+10.	Install the Bower dependencies by running ‘bower install’
+11.	Load up the server. In the directory /home/jharvard/we99/we99-web’ run:
+‘mvn  jetty:run’
+12.	You’re all set. Assuming default settings you should now be able to see the site at: http://localhost:8080/we99
+
 
 #Account Creation:
 The system takes advantage of role based security. It is implemented in the backend using the spring security suite. To get access, you will need to create an account. A step-by-step guide to account creation can be found here: https://github.com/massfords/we99/wiki/Users:---Login-and-Create-Account
