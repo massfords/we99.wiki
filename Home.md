@@ -68,14 +68,14 @@ The files are separated into several maven sub-modules that are all aggregated b
 ##Backend and Overall File Structure
 
 
-`we99-parent   :   The parent module`
-`|-- we99-test  :   Contains some helper classes useful for unit and integration testing.`
-`|-- we99-util   :   General utility class used across modules`
-`|-- we99-domain   :   Core domain and service interfaces`
-`|-- we99-domain-impl   :   Service implementations and supporting implementation classes`
-`|-- we99-jpa   :   Implementation of the storage interfaces that uses JPA.`
-`|-- we99-ddl   :   Module for the dynamic generation of the DDL file for our H2 database.`
-`|-- we99-web   :   Frontend code and REST service integration tests.`
+    we99-parent   :   The parent module
+    |-- we99-test  :   Contains some helper classes useful for unit and integration testing.`
+    |-- we99-util   :   General utility class used across modules`
+    |-- we99-domain   :   Core domain and service interfaces`
+    |-- we99-domain-impl   :   Service implementations and supporting implementation classes`
+    |-- we99-jpa   :   Implementation of the storage interfaces that uses JPA.`
+    |-- we99-ddl   :   Module for the dynamic generation of the DDL file for our H2 database.`
+    |-- we99-web   :   Frontend code and REST service integration tests.`
 
 More Details can be found here:
 https://github.com/massfords/we99/wiki/Project-Modules#modules
@@ -100,7 +100,9 @@ Key details include:
 
 #REST Service Calls
 The service calls that connect the front end to the back end generally follow REST practices but not entirely. Calls are generally formed as such:
+
 `VERB http://{{server}}/services/rest/{{object}}/{{id}}`
+
 where:
 
 * VERB – HTTP verb (GET, PUT, POST, DELETE)
