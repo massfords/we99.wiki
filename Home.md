@@ -1,9 +1,11 @@
 # Welcome to the West-East E-99 Team Wiki
 
 -------------
+
 If you're visiting from another team project, then check out the [Integration](https://github.com/massfords/we99/wiki/Integration-Options) page which details how we plan on integrating with the other teams.
 
 If you're here looking to kick the tires, then perhaps start your tour from the right navigation sidebar to learn about the structure and contents of the project.
+
 ---------------
 
 # Getting Started
@@ -30,18 +32,21 @@ Building the server. Begin your new life with these Twelve Simple Steps:
 The system takes advantage of role based security. It is implemented in the backend using the spring security suite. To get access, you will need to create an account. A step-by-step guide to account creation can be found here: https://github.com/massfords/we99/wiki/Users:---Login-and-Create-Account
 
 #Stack and Libraries
+
 ##Front-End (shipped):
-*AngularJS
+* AngularJS
 * Bootstrap 3
 * Angular-UI
 * Smart-Table
 * D3
+
 ##Front-End (development):
 * Yeoman
 * Grunt
 * Karma / Jasmine
 * Protractor
 * Bower
+
 ##Back-End (shipped):
 * Maven
 * Spring
@@ -51,6 +56,7 @@ The system takes advantage of role based security. It is implemented in the back
 * H2
 * Python
 * NumPy
+
 ##Back-End (development):
 * Clover
 * JUnit
@@ -100,11 +106,13 @@ where:
 * object – the object in question, e.g., the object for getting a list of experiments is experiment.
 * id – the id of the object if a particular object is being queried.
 The main deviations from the REST practice is as follows:
-1.	We use PUT for creation of a new item and POST to an update an existing item.
-2.	when querying for a list of items, instead of returning a list, we return a json object. This lets us also provide metadata such as the total count, page, and offset details.
+
+1.We use PUT for creation of a new item and POST to an update an existing item.
+2.	When querying for a list of items, instead of returning a list, we return a json object. This lets us also provide metadata such as the total count, page, and offset details.
+
 The REST interface is implemented using JAXRS. See the below slide for more details:
 
-![JAXRS](http://imgur.com/0Csljxf)
+![JAXRS](http://i.imgur.com/0Csljxf.jpg)
 
 For a list of rest service calls, please load up the server and refer to the swagger page (assuming you are running the server on localhost port 8080):
 http://localhost:8080/we99/swagger/?url=http://localhost:8080/we99/services/rest/api-docs
