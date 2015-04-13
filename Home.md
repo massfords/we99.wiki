@@ -67,14 +67,15 @@ The files are separated into several maven sub-modules that are all aggregated b
 
 ##Backend and Overall File Structure
 
-we99-parent   :   The parent module
-|-- we99-test  :   Contains some helper classes useful for unit and integration testing.
-|-- we99-util   :   General utility class used across modules
-|-- we99-domain   :   Core domain and service interfaces
-|-- we99-domain-impl   :   Service implementations and supporting implementation classes
-|-- we99-jpa   :   Implementation of the storage interfaces that uses JPA.
-|-- we99-ddl   :   Module for the dynamic generation of the DDL file for our H2 database.
-|-- we99-web   :   Frontend code and REST service integration tests.
+
+`we99-parent   :   The parent module`
+`|-- we99-test  :   Contains some helper classes useful for unit and integration testing.`
+`|-- we99-util   :   General utility class used across modules`
+`|-- we99-domain   :   Core domain and service interfaces`
+`|-- we99-domain-impl   :   Service implementations and supporting implementation classes`
+`|-- we99-jpa   :   Implementation of the storage interfaces that uses JPA.`
+`|-- we99-ddl   :   Module for the dynamic generation of the DDL file for our H2 database.`
+`|-- we99-web   :   Frontend code and REST service integration tests.`
 
 More Details can be found here:
 https://github.com/massfords/we99/wiki/Project-Modules#modules
@@ -99,16 +100,18 @@ Key details include:
 
 #REST Service Calls
 The service calls that connect the front end to the back end generally follow REST practices but not entirely. Calls are generally formed as such:
-VERB http://<<server>>/services/rest/<<object>>/<<id>>
+`VERB http://{{server}}/services/rest/{{object}}/{{id}}`
 where:
+
 * VERB – HTTP verb (GET, PUT, POST, DELETE)
 * server – the address of the backend server
 * object – the object in question, e.g., the object for getting a list of experiments is experiment.
 * id – the id of the object if a particular object is being queried.
+
 The main deviations from the REST practice is as follows:
 
-1.We use PUT for creation of a new item and POST to an update an existing item.
-2.	When querying for a list of items, instead of returning a list, we return a json object. This lets us also provide metadata such as the total count, page, and offset details.
+1. We use PUT for creation of a new item and POST to an update an existing item.
+2. When querying for a list of items, instead of returning a list, we return a json object. This lets us also provide metadata such as the total count, page, and offset details.
 
 The REST interface is implemented using JAXRS. See the below slide for more details:
 
