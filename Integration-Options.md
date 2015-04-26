@@ -161,6 +161,16 @@ measuredAt    | iso8601       | no      | timestamp for when the sample was take
         1, 3, 13.0, ,2015-01-02T10:20:30.100Z
         1, 4, 14.0, ,2015-01-02T10:20:30.100Z
 
+## Implementation Details
+Resource | Description  
+-------|-----------
+`edu.harvard.we99.services.io.PlateResultCSVReader`    | Reads the ARIF format
+`edu.harvard.we99.services.io.PlateResultCSVReaderTest` | Unit test converting ARIF format into WE99 Domain Objects
+`/PlateResultServiceCSVTest/results-single.csv` | Test input file for a single plate
+`/PlateResultServiceCSVTest/results-multi.csv` | Test input file for multiple plates
+`resultsmapping.xml` | Bean IO mapping config file
+
+
 # Plate Result: Matrix Format
 This format is based on the sample files from the course web site. Note that these files are not necessarily CSV formatted. See the table below for how they are laid out. 
 
