@@ -58,6 +58,15 @@ You can specify multiple labels for a well by repeating the well's coordinates i
         2, 49, EMPTY,,
         50,50,EMPTY,,
 
+## Implementation Details
+Resource | Description  
+-------|-----------
+`edu.harvard.we99.services.io.PlateMapCSVReader`    | Reads the Plate Map format
+`edu.harvard.we99.services.io.PlateMapCSVReaderTest` | Unit test converting the CSV format into WE99 Domain Objects
+`/PlateMapCSVReaderTest/plate-mappings.csv` | Test input file
+`platemapping.xml` | Bean IO mapping config file
+
+
 # Plate Map with Doses
 
 TBD - update the wiki to define this format
@@ -109,7 +118,22 @@ The second option is shown below. In this option the CSV repeats the entries for
         #row, col, well-type, label-name, label-value, Compound, quantity, units
         0, 0, NEG, A, 123, H20, 5, PPM, NaCl, 1, PPM
 
-# Plate Result
+## Implementation Details
+Resource | Description  
+-------|-----------
+`edu.harvard.we99.services.io.PlateCSVReader`    | Reads the Plate format
+`edu.harvard.we99.services.io.PlateCSVReaderTest` | Unit test converting the CSV format into WE99 Domain Objects
+`/PlateCSVReaderTest/input.csv` | Test input file for a single plate
+`/PlateCSVReaderTest/input-multi.csv` | Test input file for multiple plates
+`plate.xml` | Bean IO mapping config file
+
+
+# Plate Result: Assay Result Interchange Format (ARIF)
+
+TODO:
+- split label into label-name, label-value
+- remove measuredAt
+
 Models the output from a device. The device would have accepted the PlateMap CSV above and output something like the records defined here.
 
 Column | Data Type | Required | Description
@@ -136,3 +160,21 @@ measuredAt    | iso8601       | no      | timestamp for when the sample was take
         1, 2, 12.0, ,2015-01-02T10:20:30.100Z
         1, 3, 13.0, ,2015-01-02T10:20:30.100Z
         1, 4, 14.0, ,2015-01-02T10:20:30.100Z
+
+# Plate Result: Matrix Format
+This format is based on the sample files from the course web site. Note that these files are not necessarily CSV formatted. See the table below for how they are laid out. 
+
+Format | Plates | Rows | Cols | Delim |Description 
+-------- | ----- | --- | ---- | ----- | -----------
+Envision | single | 16 | 24 | whitespace | Lots of metadata at the top of the file. Each of the wells is identified by a letter row (A-P) and a column header (01-24)
+HTS | single | 16 | 24 | whitespace | Data only with row identifier (a-p) and column header (1-24)
+Kinase | single | 16 | 24 | comma | Data only with row identifier (A-P) and column header (1-24)
+Multiplate | multi | 16 | 24 | whitespace | Data only with row identifier (A-P) and column header (1-24)
+
+## Implementation Details
+Resource | Description  
+-------|-----------
+`edu.harvard.we99.services.io.MatrixParser`    | Reads the source file into a PlateResult
+`edu.harvard.we99.services.io.MatrixParserTest` | Unit test converting the raw file into WE99 Domain Objects
+`/MatrixParserTest` | See this folder for samples of each of the files above and the resulting JSON
+`edu.harvard.we99.services.io.PlateResultCollector` | Interface that in conjunction with the MatrixParser to collect the results into a single plate or multiple plates based on the implementation that is passed in. This allows us to support loading multiple sample results into a single plate or load multiple plate results at once.
