@@ -24,7 +24,8 @@ The front-end build uses npm, grunt, bower, and yeoman. If these tools are not i
 To build everything go to the parent directory module we99 and do **mvn clean install**
 
 # Distribution build
-To run the distribution build (slower because it uses minification), use mvn clean install -Pyo  
+To run the distribution build (slower because it uses minification), use
+`    mvn clean install -Pyo` 
   
 This build runs extra grunt tasks to mini-fy our frontend files into a smaller and more optimized version.
 ## Deploy
