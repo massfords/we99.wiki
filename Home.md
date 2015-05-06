@@ -14,14 +14,12 @@ Building the server:
 
 1.	Install Maven
 1.	Install NPM
-1.	Install Bower
+1.	Install Bower and Grunt Globally: `npm install -g grunt-cli bower`
 1.	Clone the repo onto your machine: https://github.com/massfords/we99. I will assume for now that this is (/home/jharvard /we99)
 1.	go into the parent folder (/home/jharvard /we99) and run:
 “mvn clean install”
 1.	Let the program install
 1.	go into the web module’s front end code (/home/jharvard/we99/we-99-web/src/main)
-1.	Install the NPM dependencies by running ‘npm install’
-1.	Install the Bower dependencies by running ‘bower install’
 1.	Load up the server. In the directory /home/jharvard/we99/we99-web’ run:
 ‘mvn  jetty:run’
 1.	You’re all set. Assuming default settings you should now be able to see the site at: http://localhost:8080/we99
@@ -43,8 +41,9 @@ The system takes advantage of role based security. It is implemented in the back
 * Yeoman
 * Grunt
 * Karma / Jasmine
-* Protractor
 * Bower
+* Istanbul
+* PhantomJS
 
 ##Back-End (shipped):
 * Maven
@@ -53,8 +52,6 @@ The system takes advantage of role based security. It is implemented in the back
 * JAXRS
 * Jetty
 * H2
-* Python
-* NumPy
 
 ##Back-End (development):
 * Clover
