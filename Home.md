@@ -21,7 +21,7 @@ Building the server:
 1.	Let the program install
 1.	go into the web module’s front end code (/home/jharvard/we99/we-99-web/src/main)
 1.	Load up the server. In the directory /home/jharvard/we99/we99-web’ run:
-‘mvn  jetty:run’
+‘mvn clean jetty:run’
 1.	You’re all set. Assuming default settings you should now be able to see the site at: http://localhost:8080/we99
 
 
