@@ -18,7 +18,8 @@ Building the server:
 1.	Clone the repo onto your machine: https://github.com/massfords/we99. I will assume for now that this is (/home/jharvard /we99)
 1.	go into the parent folder (/home/jharvard /we99) and run:
 “mvn clean install”
-1.	Let the program install
+1.	Let the program install. **NOTE:** The very first build will take some time because maven needs to retrieve all of the third-party dependencies from various repositories. All subsequent builds should be much faster after these dependencies are retrieved.
+1.	Change directories into the child folder 'we99-web'
 1.	Load up the server. In the directory /home/jharvard/we99/we99-web’ run:
 ‘mvn clean jetty:run’
 1.	You’re all set. Assuming default settings you should now be able to see the site at: http://localhost:8080/we99
