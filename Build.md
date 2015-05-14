@@ -24,10 +24,11 @@ The front-end build uses npm, grunt, bower, and yeoman. If these tools are not i
 To build everything go to the parent directory module we99 and do **mvn clean install**
 
 # Distribution build
-To run the distribution build (slower because it uses minification), use  
+To run the distribution build (slower because it uses minification on the frontend resources), use  
 `    mvn clean install -Pyo` 
-  
-This build runs extra grunt tasks to mini-fy our frontend files into a smaller and more optimized version.
+
+This will produced an optimized war file in we99/we99-web/target. You can deploy this war file in any Java EE web server. An example of a possible tomcat deployment is provided at this [link](https://drive.google.com/file/d/0BzlnhvBngbfIYUYxUTNNXy15Vm8/view?usp=sharing). Just unzip and run the tomcat startup script in the bin directory. Requires Java 8 to be installed.    
+**Note:** The Jetty deployment (see maven instructions below) is actually faster than the Tomcat deployment for various reasons. It is recommended you use Jetty if you desire the most optimal performance.  
 ## Deploy
 You can deploy the web application by going to the _web-ui_ directory and using **mvn clean jetty:run**  
 Start a browser and go to http://localhost:8080/we99  
